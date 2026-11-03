@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canva動画編集 - インタラクティブガイド (初心者向け詳細版)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', Meiryo, sans-serif;
+        }
+        .content-card {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Tailwindの .hidden と競合しないよう .is-hidden に変更 */
+        .content-card.is-hidden {
+            opacity: 0;
+            transform: translateY(15px);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            pointer-events: none;
+            visibility: hidden;
+        }
+        .nav-link.active {
+            background-color: #D1C4E9;
+            color: #311B92;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-purple-800">Canva動画編集</h1>
+            <p class="text-lg text-gray-600 mt-2">基本操作ガイド</p>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-lg p-4 md:p-6">
+            <div class="text-center md:text-left mb-8 border-b pb-4">
+                <p class="text-gray-700">このガイドは、Canvaを使った動画編集の基本的な流れを学習するためのツールです。左側のメニューからステップを選択すると、右側に詳しい操作方法が表示されます。ご自身のペースで各ステップを確認し、動画編集のスキルを習得しましょう。</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+
+                <!-- Left Navigation -->
+                <aside class="w-full md:w-1/3 lg:w-1/4">
+                    <nav id="step-navigation" class="space-y-2">
+                        <a href="#" data-step="1" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100 active">
+                            <span class="text-2xl mr-3">🚀</span>
+                            <span>ステップ1：プロジェクト開始</span>
+                        </a>
+                        <a href="#" data-step="2" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100">
+                            <span class="text-2xl mr-3">📥</span>
+                            <span>ステップ2：素材の追加</span>
+                        </a>
+                        <a href="#" data-step="3" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100">
+                            <span class="text-2xl mr-3">✂️</span>
+                            <span>ステップ3：カット・分割</span>
+                        </a>
+                        <a href="#" data-step="4" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100">
+                            <span class="text-2xl mr-3">📝</span>
+                            <span>ステップ4：テキスト・図形追加</span>
+                        </a>
+                        <a href="#" data-step="5" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100">
+                            <span class="text-2xl mr-3">🎵</span>
+                            <span>ステップ5：BGM・音声追加</span>
+                        </a>
+                        <a href="#" data-step="6" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100">
+                            <span class="text-2xl mr-3">🎞️</span>
+                            <span>ステップ6：トランジション追加</span>
+                        </a>
+                        <a href="#" data-step="7" class="nav-link flex items-center p-3 rounded-lg transition-colors duration-200 hover:bg-gray-100">
+                            <span class="text-2xl mr-3">💾</span>
+                            <span>ステップ7：書き出し</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Right Content -->
+                <main id="content-area" class="w-full md:w-2/3 lg:w-3/4 relative min-h-[450px] overflow-hidden">
+
+                    <div id="step-content-1" class="content-card bg-purple-50 p-6 rounded-lg">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ1：動画プロジェクトを開始する</h2>
+                        <p class="mb-4">すべての編集は、まず「作業場所」を準備するところから始まります。ここでは、動画編集専用の画面を開く方法を学びます。</p>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                            <li><strong>Canvaにログインし、「動画」を選ぶ：</strong><br>Canvaのトップページ右上にある「デザインを作成」ボタンを押し、検索窓に「動画」と入力するか、表示される候補から「動画」を選択します。作りたい動画の種類（横長の動画、スマホ用の縦長動画など）に合わせて選びましょう。</li>
+                            <li><strong>編集画面の構成を理解する：</strong><br>新しい画面が開きます。これがあなたの「編集スタジオ」です。
+                                <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                                    <li><strong>中央の大きな画面：</strong>「プレビュー」です。ここで動画の見た目を確認します。</li>
+                                    <li><strong>画面下部のエリア：</strong>「タイムライン」です。動画やテキスト、音楽などの素材を時間軸に沿って並べる、まさに編集の作業台です。</li>
+                                    <li><strong>画面左側のパネル：</strong>「サイドパネル」です。ここから動画に入れたい素材を選んだり、文字を入力したりします。</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div id="step-content-2" class="content-card bg-purple-50 p-6 rounded-lg is-hidden">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ2：動画や写真を追加する</h2>
+                        <p class="mb-4">動画のメインとなる映像や写真（これらを「素材」と呼びます）を作業場所に取り込みましょう。</p>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                            <li><strong>自分の素材をアップロードする：</strong><br>スマホやカメラで撮影した動画や写真を使いたい場合、左のサイドパネルから「アップロード」を選び、「ファイルをアップロード」ボタンを押して、PCに保存されているファイルを選択します。</li>
+                            <li><strong>素材をタイムラインに配置する：</strong><br>アップロードが完了すると、サイドパネルに素材のサムネイルが表示されます。使いたい素材をクリックするか、マウスで掴んで（ドラッグして）下のタイムラインに持っていく（ドロップする）と、動画に追加されます。</li>
+                            <li><strong>Canvaの素材を使う：</strong><br>自分で撮った素材がなくても大丈夫です。サイドパネルの「素材」タブを選ぶと、Canvaが用意したたくさんの動画や写真、イラストが出てきます。検索窓にキーワード（例：「海」「猫」）を入れて、イメージに合うものを探して使いましょう。</li>
+                        </ol>
+                    </div>
+
+                    <div id="step-content-3" class="content-card bg-purple-50 p-6 rounded-lg is-hidden">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ3：動画をカット・分割する</h2>
+                        <p class="mb-4">撮影した動画の不要な部分を削って、見せたいところだけを残す作業です。これにより、動画のテンポが格段に良くなります。</p>
+                        <ul class="space-y-4 text-gray-700">
+                            <li><strong>カット（長さを調整する）：</strong><br>タイムラインに追加した動画クリップの左右の端にマウスカーソルを合わせると、カーソルの形が両方向の矢印に変わります。これをマウスでクリックしたまま左右に動かすことで、動画の開始部分や終了部分を短くできます。例えば、録画開始時の準備している場面などをカットするのに使います。</li>
+                            <li><strong>分割（クリップを真っ二つにする）：</strong><br>動画の途中に別の映像やテロップを挟みたい時に使います。
+                                <ol class="list-decimal list-inside ml-4 mt-2 space-y-1">
+                                    <li>タイムライン上にある紫色の縦線（再生ヘッド）を、動画を分けたい場所に移動させます。</li>
+                                    <li>分けたいクリップをクリックして選択（紫色で囲まれます）し、その上で右クリックします。</li>
+                                    <li>表示されたメニューから「分割」を選ぶと、1つのクリップがその場所で2つに分かれます。</li>
+                                </ol>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="step-content-4" class="content-card bg-purple-50 p-6 rounded-lg is-hidden">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ4：テキストや図形を追加する</h2>
+                        <p class="mb-4">説明の文字（テロップ）や、動画を飾るイラストなどを追加して、情報を分かりやすく伝えましょう。</p>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                            <li><strong>テキスト（文字）を追加する：</strong><br>左のサイドパネルから「テキスト」を選び、「見出しを追加」などをクリックします。すると、プレビュー画面にテキストボックスが表示されるので、キーボードで好きな文字を入力します。画面上部のメニューでフォントの種類や色、大きさを自由に変えられます。</li>
+                            <li><strong>図形やイラストを追加する：</strong><br>サイドパネルの「素材」タブから「図形」や「グラフィック」を選びます。キラキラしたエフェクトや、注目を示す矢印など、様々なイラストがあります。テキスト同様、クリックするだけで動画に追加できます。大きさや位置はマウスで調整可能です。</li>
+                        </ol>
+                    </div>
+
+                    <div id="step-content-5" class="content-card bg-purple-50 p-6 rounded-lg is-hidden">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ5：BGMや音声を追加する</h2>
+                        <p class="mb-4">音楽やナレーション（説明の音声）を入れると、動画の雰囲気がぐっと良くなります。</p>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                            <li><strong>BGMを追加する：</strong><br>サイドパネルの「オーディオ」タブを選び、好きな雰囲気の音楽をクリックします。すると、タイムラインの動画クリップの下に、新しい音声のクリップ（波形の見た目）が追加されます。</li>
+                            <li><strong>音量を調整する：</strong><br>BGMが大きすぎると、動画の中の話し声が聞こえにくくなります。タイムラインの音声クリップをクリックして選択し、編集画面の右上にあるスピーカーのアイコンをクリックします。表示されたスライダーを動かして、ちょうど良い音量に調整しましょう。</li>
+                        </ol>
+                    </div>
+
+                    <div id="step-content-6" class="content-card bg-purple-50 p-6 rounded-lg is-hidden">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ6：画面切り替え（トランジション）を追加する</h2>
+                        <p class="mb-4">動画クリップと次のクリップのつなぎ目を、自然で滑らかに見せるための演出です。場面転換がスムーズになります。</p>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                            <li><strong>トランジションの追加場所を見つける：</strong><br>タイムラインで、動画クリップと動画クリップの間を見てください。そこにカーソルを合わせると「＋」アイコンが表示されます。</li>
+                            <li><strong>効果を選ぶ：</strong><br>「＋」アイコンをクリックし、「トランジションを追加」を選択します。すると、左側のサイドパネルに「ディゾルブ（ふんわり切り替わる）」「スライド（横に流れるように切り替わる）」など、様々な効果の候補が表示されます。</li>
+                            <li><strong>効果を適用する：</strong><br>好きな効果をクリックするだけで、クリップの間に適用されます。プレビュー画面で再生して、どんな風に切り替わるか確認してみましょう。</li>
+                        </ol>
+                    </div>
+
+                    <div id="step-content-7" class="content-card bg-purple-50 p-6 rounded-lg is-hidden">
+                        <h2 class="text-2xl font-semibold mb-4 text-purple-700">ステップ7：動画を書き出す（ダウンロード）</h2>
+                        <p class="mb-4">お疲れ様でした！最後に、完成した動画を一つのファイルとして保存します。これで、YouTubeにアップしたり、友人に見せたりできます。</p>
+                        <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                            <li><strong>「共有」から「ダウンロード」へ：</strong><br>編集画面の右上にある紫色の「共有」ボタンをクリックします。</li>
+                            <li><strong>ファイル形式を確認する：</strong><br>表示されたメニューから「ダウンロード」を選びます。「ファイルの種類」が「MP4形式の動画」になっていることを確認してください。MP4は、ほとんどのスマホやPCで再生できる標準的な動画形式なので、基本的にはこのままでOKです。</li>
+                            <li><strong>ダウンロードを開始する：</strong><br>最後に「ダウンロード」ボタンを押します。動画の長さによって少し時間がかかる場合がありますが、処理が終わると、完成した動画ファイルがお使いのPCの「ダウンロード」フォルダなどに保存されます。これで完成です！</li>
+                        </ol>
+                    </div>
+
+                </main>
+            </div>
+        </div>
+
+        <footer class="text-center mt-8 text-sm text-gray-500">
+            <p>&copy; 2025 Interactive Guide. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const navigation = document.getElementById('step-navigation');
+        const navLinks = navigation.querySelectorAll('.nav-link');
+        const contentPanels = document.getElementById('content-area').querySelectorAll('.content-card');
+
+        navigation.addEventListener('click', (e) => {
+            const targetLink = e.target.closest('.nav-link');
+            if (!targetLink) return;
+            
+            e.preventDefault();
+            const targetStep = targetLink.dataset.step;
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            targetLink.classList.add('active');
+
+            contentPanels.forEach(panel => {
+                if (panel.id === `step-content-${targetStep}`) {
+                    panel.classList.remove('is-hidden');
+                } else {
+                    panel.classList.add('is-hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
