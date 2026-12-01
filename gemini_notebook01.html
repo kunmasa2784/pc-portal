@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ja" class="text-[16px]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>はじめてのGeminiノートブック｜講師用インタラクティブ教材</title>
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1E293B',
+              900: '#0F172A',
+            },
+            teal: {
+              600: '#0D9488',
+              700: '#0F766E',
+              800: '#115E59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ベース設定とスムーズなスクロール */
+    html {
+      scroll-behavior: smooth;
+      transition: font-size 0.2s ease;
+    }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      line-height: 1.75;
+    }
+
+    /* 文字サイズ切り替え用クラス */
+    html.font-size-normal { font-size: 16px; }
+    html.font-size-large  { font-size: 19px; }
+    html.font-size-xlarge { font-size: 22px; }
+
+    /* 引用ハイライト時のアニメーション */
+    @keyframes highlightPulse {
+      0%   { background-color: #FEF08A; box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.5); }
+      50%  { background-color: #FDE047; box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.2); }
+      100% { background-color: #FEF08A; box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+    }
+    .source-highlight {
+      background-color: #FEF08A !important;
+      border-left: 5px solid #EAB308 !important;
+      padding: 0.5rem 0.75rem !important;
+      border-radius: 0.5rem;
+      animation: highlightPulse 1.2s ease-out;
+      transition: all 0.3s ease;
+    }
+
+    /* カスタムスクロールバー（シミュレーター左ペイン用） */
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* スライドモード時の非表示制御 */
+    body.slide-mode .lecture-section {
+      display: none;
+    }
+    body.slide-mode .lecture-section.active-section {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="slide-mode antialiased selection:bg-teal-200 selection:text-navy-900">
+
+  <!-- =========================================================
+       講師用コントロールバー（画面上部固定）
+       ========================================================= -->
+  <header class="sticky top-0 z-50 bg-navy-900 text-white shadow-lg border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 py-2.5">
+      <!-- 上段：タイトル・表示モード・文字サイズ・前後ナビ -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- ブランド表記 -->
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-teal-600 text-white font-bold text-lg shadow">
+            <i class="fa-solid fa-book-open"></i>
+          </span>
+          <div class="leading-tight">
+            <div class="font-bold text-base sm:text-lg tracking-wide">Geminiノートブック 入門講座</div>
+            <div class="text-xs text-slate-300">講師用インタラクティブ教材</div>
+          </div>
+        </div>
+
+        <!-- コントロール群 -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- 文字サイズ切り替え -->
+          <div class="flex items-center bg-slate-800 rounded-lg p-1 border border-slate-700" role="group" aria-label="文字サイズ切り替え">
+            <span class="text-xs text-slate-300 px-2 hidden md:inline"><i class="fa-solid fa-text-height mr-1"></i>文字</span>
+            <button onclick="setFontSize('normal')" id="btn-font-normal" class="font-btn px-2.5 py-1 text-xs sm:text-sm font-bold rounded-md bg-teal-600 text-white transition">標準</button>
+            <button onclick="setFontSize('large')" id="btn-font-large" class="font-btn px-2.5 py-1 text-xs sm:text-sm font-bold rounded-md text-slate-300 hover:text-white transition">大</button>
+            <button onclick="setFontSize('xlarge')" id="btn-font-xlarge" class="font-btn px-2.5 py-1 text-xs sm:text-sm font-bold rounded-md text-slate-300 hover:text-white transition">特大</button>
+          </div>
+
+          <!-- スライド表示 / 一覧表示 切り替え -->
+          <button onclick="toggleViewMode()" id="btn-view-mode" class="px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-list-ul"></i>
+            <span id="view-mode-label">一覧表示にする</span>
+          </button>
+
+          <!-- 前へ / 次へ（プレゼン進行ボタン） -->
+          <div id="slide-controls" class="flex items-center gap-1.5">
+            <button onclick="prevSection()" id="btn-prev" class="px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-slate-700 hover:bg-slate-600 disabled:opacity-40 disabled:cursor-not-allowed text-white transition flex items-center gap-1">
+              <i class="fa-solid fa-chevron-left"></i> 前へ
+            </button>
+            <span id="section-counter" class="text-xs sm:text-sm font-bold px-2 text-teal-300">1 / 5</span>
+            <button onclick="nextSection()" id="btn-next" class="px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-white transition flex items-center gap-1">
+              次へ <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下段：セクション移動ナビゲーションタブ -->
+      <nav class="mt-2.5 pt-2 border-t border-slate-700/80 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="講座セクション">
+        <button onclick="goToSection(0)" data-tab="0" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-navy-900 shadow">
+          1. 特徴と違い
+        </button>
+        <button onclick="goToSection(1)" data-tab="1" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          2. 基本3ステップ
+        </button>
+        <button onclick="goToSection(2)" data-tab="2" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          <i class="fa-solid fa-wand-magic-sparkles text-amber-400 mr-1"></i>3. しくみ体験デモ
+        </button>
+        <button onclick="goToSection(3)" data-tab="3" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          4. 便利機能・活用例
+        </button>
+        <button onclick="goToSection(4)" data-tab="4" class="nav-tab shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-300 hover:bg-slate-800 hover:text-white">
+          5. 練習ワーク・注意点
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       メインコンテンツ領域
+       ========================================================= -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- =======================================================
+         セクション1：導入＆通常Geminiとの違い
+         ======================================================= -->
+    <section id="sec-0" class="lecture-section active-section space-y-8">
+      <!-- ヒーローカード -->
+      <div class="bg-gradient-to-br from-teal-700 to-sky-800 text-white rounded-2xl p-6 sm:p-10 shadow-md">
+        <div class="inline-block bg-white/20 backdrop-blur-sm px-3.5 py-1 rounded-full text-sm font-bold mb-4">
+          はじめてのAIノート入門
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">
+          Geminiノートブック <span class="text-lg sm:text-xl font-medium text-teal-100 block sm:inline mt-1 sm:mt-0">（旧称：NotebookLM）</span>
+        </h1>
+        <p class="text-xl sm:text-2xl font-bold text-amber-200 mb-5">
+          「自分の資料だけを読んで答えてくれる、専属AIアシスタント」
+        </p>
+        <div class="flex flex-wrap items-center gap-4 text-sm sm:text-base bg-navy-900/30 rounded-xl p-4 border border-white/15">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-globe text-teal-300"></i>
+            <span class="font-bold">公式サイト：</span>
+            <a href="https://notebook.google.com" target="_blank" rel="noopener noreferrer" class="underline decoration-teal-300 hover:text-teal-200 font-mono">https://notebook.google.com</a>
+          </div>
+          <span class="hidden sm:inline text-white/40">|</span>
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-circle-check text-teal-300"></i>
+            <span>Googleアカウントがあれば無料で始められます</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 通常のGemini vs Geminiノートブック 比較表 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-5 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-teal-600 rounded-full"></span>
+          「通常のGemini」と何が違うの？
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-slate-200">
+                <th class="py-3.5 px-4 bg-slate-50 text-slate-600 font-bold w-1/5 rounded-tl-xl">比較項目</th>
+                <th class="py-3.5 px-4 bg-slate-100 text-navy-900 font-bold w-2/5">
+                  <i class="fa-solid fa-comments text-slate-500 mr-1.5"></i>通常のGemini（チャットAI）
+                </th>
+                <th class="py-3.5 px-4 bg-teal-50 text-teal-900 font-black w-2/5 rounded-tr-xl border-l-2 border-teal-200">
+                  <i class="fa-solid fa-book-open text-teal-600 mr-1.5"></i>Geminiノートブック（AIノート）
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-4 px-4 font-bold bg-slate-50/60">情報の参照元</td>
+                <td class="py-4 px-4 text-slate-700">インターネット上の幅広い知識</td>
+                <td class="py-4 px-4 font-bold text-teal-900 bg-teal-50/40 border-l-2 border-teal-200">自分が読み込ませた資料のみ</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold bg-slate-50/60">誤情報のリスク</td>
+                <td class="py-4 px-4 text-slate-700">ときどき事実と異なることを言う</td>
+                <td class="py-4 px-4 font-bold text-teal-900 bg-teal-50/40 border-l-2 border-teal-200">資料に基づくため、非常に少ない</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold bg-slate-50/60">根拠の確認</td>
+                <td class="py-4 px-4 text-slate-700">出典が分かりにくいことがある</td>
+                <td class="py-4 px-4 font-bold text-teal-900 bg-teal-50/40 border-l-2 border-teal-200">回答に「引用番号」がつき、元の場所をすぐ確認できる</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-4 font-bold bg-slate-50/60">得意なこと</td>
+                <td class="py-4 px-4 text-slate-700">アイデア出し、雑談、一般的な調べもの</td>
+                <td class="py-4 px-4 font-bold text-teal-900 bg-teal-50/40 border-l-2 border-teal-200">資料の要約、説明書からの検索、複数資料の比較</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- インタラクティブ切り替え：「同じ質問をしてみたら？」 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-2xl font-black text-navy-900 flex items-center gap-2.5">
+              <span class="w-2 h-8 bg-sky-600 rounded-full"></span>
+              同じ質問をしてみたら？
+            </h2>
+            <p class="text-slate-600 mt-1">質問：「<strong class="text-navy-900">洗濯機でエラーE01が出たときの対処法を教えて</strong>」</p>
+          </div>
+          <!-- 切り替えボタン -->
+          <div class="inline-flex bg-slate-100 p-1.5 rounded-xl border border-slate-200 self-start">
+            <button onclick="switchCompare('normal')" id="cmp-btn-normal" class="px-4 py-2 rounded-lg font-bold text-sm sm:text-base transition bg-white text-navy-900 shadow-sm">
+              通常のGemini
+            </button>
+            <button onclick="switchCompare('notebook')" id="cmp-btn-notebook" class="px-4 py-2 rounded-lg font-bold text-sm sm:text-base transition text-slate-600 hover:text-navy-900">
+              Geminiノートブック
+            </button>
+          </div>
+        </div>
+
+        <!-- 通常のGeminiの回答ボックス -->
+        <div id="cmp-box-normal" class="bg-slate-50 border-2 border-slate-200 rounded-xl p-5 sm:p-6">
+          <div class="flex items-center gap-2 text-slate-600 font-bold mb-3">
+            <i class="fa-solid fa-robot text-lg"></i>
+            <span>通常のGeminiの回答（一般的な知識から推測）</span>
+          </div>
+          <p class="text-slate-800 mb-3">
+            洗濯機の「E01」エラーは、一般的に<strong>給水エラー</strong>または<strong>排水エラー</strong>を示していることが多いです。以下の点を確認してみてください。
+          </p>
+          <ul class="list-disc pl-6 space-y-1 text-slate-700 mb-4">
+            <li>水道の蛇口が開いているか確認する</li>
+            <li>給水ホースや排水ホースが折れ曲がっていないか確認する</li>
+            <li>メーカーによって意味が異なるため、お使いの機種の説明書をご確認ください。</li>
+          </ul>
+          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 px-3.5 py-1.5 rounded-lg text-sm font-bold">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            自分の機種にピンポイントで合っているか分からない…
+          </div>
+        </div>
+
+        <!-- Geminiノートブックの回答ボックス -->
+        <div id="cmp-box-notebook" class="hidden bg-teal-50/70 border-2 border-teal-500 rounded-xl p-5 sm:p-6">
+          <div class="flex items-center gap-2 text-teal-800 font-bold mb-3">
+            <i class="fa-solid fa-book-open text-lg"></i>
+            <span>Geminiノートブックの回答（自宅の洗濯機の説明書を読み込ませた場合）</span>
+          </div>
+          <p class="text-navy-900 mb-3">
+            お使いの機種「クリーンウォッシュ X1」の説明書によると、<strong>エラーE01は「排水フィルターの詰まり」</strong>を示しています
+            <span class="inline-flex items-center justify-center bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded-full ml-1">1</span>。
+          </p>
+          <ul class="list-disc pl-6 space-y-1.5 text-navy-900 mb-4">
+            <li>本体の電源を切り、右下にある<strong>排水フィルターのフタ</strong>を反時計回りに回して外してください <span class="inline-flex items-center justify-center bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">1</span>。</li>
+            <li>たまった糸くずを取り除き、水洗いしてから元に戻してください <span class="inline-flex items-center justify-center bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span>。</li>
+          </ul>
+          <div class="inline-flex items-center gap-2 bg-teal-700 text-white px-3.5 py-1.5 rounded-lg text-sm font-bold">
+            <i class="fa-solid fa-circle-check"></i>
+            渡した説明書だけを見て正確に回答！番号を押せば元のページもすぐ確認できます。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         セクション2：準備するもの＆基本の3ステップ
+         ======================================================= -->
+    <section id="sec-1" class="lecture-section space-y-8">
+      <!-- 準備するもの -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-5 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-teal-600 rounded-full"></span>
+          始める前に準備するもの（3つ）
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-brands fa-google"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-navy-900">1. Googleアカウント</h3>
+              <p class="text-slate-600 text-sm mt-1">普段お使いのGmailのメールアドレスとパスワードでログインできます。</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-laptop"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-navy-900">2. パソコンまたはスマホ</h3>
+              <p class="text-slate-600 text-sm mt-1">最初は画面が見やすい<strong>パソコン＋Google Chrome</strong>がおすすめです。</p>
+            </div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl shrink-0">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-navy-900">3. 読み込ませたい資料</h3>
+              <p class="text-slate-600 text-sm mt-1">PDFファイル、メモ、見たいホームページのURLなどを1つ以上。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 基本の3ステップ（インタラクティブ・ステッパー） -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-6 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-sky-600 rounded-full"></span>
+          基本の使い方（かんたん3ステップ）
+        </h2>
+
+        <!-- ステップ選択ボタン -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <button onclick="selectStep(1)" id="step-tab-1" class="step-tab p-4 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-900 font-bold text-left transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-teal-600 text-white flex items-center justify-center font-black shrink-0">1</span>
+            <span class="text-sm sm:text-base leading-tight">新しいノートを<br class="sm:hidden">作る</span>
+          </button>
+          <button onclick="selectStep(2)" id="step-tab-2" class="step-tab p-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-left transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-black shrink-0">2</span>
+            <span class="text-sm sm:text-base leading-tight">資料（ソース）を<br class="sm:hidden">追加する</span>
+          </button>
+          <button onclick="selectStep(3)" id="step-tab-3" class="step-tab p-4 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 font-bold text-left transition flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-black shrink-0">3</span>
+            <span class="text-sm sm:text-base leading-tight">チャットで質問＆<br class="sm:hidden">引用確認</span>
+          </button>
+        </div>
+
+        <!-- ステップ1 コンテンツ -->
+        <div id="step-panel-1" class="step-panel bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 bg-teal-600 text-white rounded-full text-sm font-bold">STEP 1</span>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900">新しいノートブックを作成する</h3>
+          </div>
+          <ol class="space-y-4 text-lg text-navy-900">
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-800 font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>ブラウザで <a href="https://notebook.google.com" target="_blank" class="text-sky-700 underline font-mono font-bold">https://notebook.google.com</a> を開きます。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-800 font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>ご自身のGoogleアカウントでログインします。</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-full bg-sky-100 text-sky-800 font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>画面にある<strong>「＋ 新規作成（または新しいノートブック）」</strong>ボタンをクリックします。</span>
+            </li>
+          </ol>
+          <div class="mt-6 flex justify-end">
+            <button onclick="selectStep(2)" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl shadow transition">
+              ステップ2へ進む <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ステップ2 コンテンツ -->
+        <div id="step-panel-2" class="step-panel hidden bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 bg-teal-600 text-white rounded-full text-sm font-bold">STEP 2</span>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900">資料（ソース）を読み込ませる</h3>
+          </div>
+          <p class="text-slate-700 mb-5">ノートを開くと資料の追加画面が出ます。以下の5種類の資料をドラッグ＆ドロップ、または選択して追加できます。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+              <i class="fa-solid fa-file-pdf text-2xl text-rose-600 mt-1"></i>
+              <div>
+                <div class="font-bold text-navy-900">PDF・テキストファイル</div>
+                <div class="text-sm text-slate-600">家電の説明書、自治会の配布資料など</div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+              <i class="fa-solid fa-file-word text-2xl text-blue-600 mt-1"></i>
+              <div>
+                <div class="font-bold text-navy-900">Googleドキュメント等</div>
+                <div class="text-sm text-slate-600">自分で作ったメモ、会議の議事録</div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+              <i class="fa-solid fa-globe text-2xl text-teal-600 mt-1"></i>
+              <div>
+                <div class="font-bold text-navy-900">WebサイトのURL</div>
+                <div class="text-sm text-slate-600">観光案内ページ、ニュース、レシピ</div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+              <i class="fa-brands fa-youtube text-2xl text-red-600 mt-1"></i>
+              <div>
+                <div class="font-bold text-navy-900">YouTube動画のURL</div>
+                <div class="text-sm text-slate-600">長い解説動画や料理動画の内容まとめ</div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-start gap-3">
+              <i class="fa-solid fa-paste text-2xl text-amber-600 mt-1"></i>
+              <div>
+                <div class="font-bold text-navy-900">テキストの直接貼り付け</div>
+                <div class="text-sm text-slate-600">メールの文章やメモのコピー</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-between">
+            <button onclick="selectStep(1)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-navy-900 font-bold rounded-xl transition">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> ステップ1へ戻る
+            </button>
+            <button onclick="selectStep(3)" class="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl shadow transition">
+              ステップ3へ進む <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ステップ3 コンテンツ -->
+        <div id="step-panel-3" class="step-panel hidden bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="px-3 py-1 bg-teal-600 text-white rounded-full text-sm font-bold">STEP 3</span>
+            <h3 class="text-xl sm:text-2xl font-black text-navy-900">チャット欄から質問＆引用番号を確認</h3>
+          </div>
+          <p class="text-slate-700 mb-5">資料の読み込みが終わると、画面中央（または下部）の入力欄から自由に質問できます。</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200">
+              <h4 class="font-bold text-teal-800 mb-2"><i class="fa-solid fa-comment-dots mr-1.5"></i>こんな風に聞いてみよう</h4>
+              <ul class="space-y-2 text-navy-900">
+                <li>・「重要なポイントを3つにまとめて」</li>
+                <li>・「初心者向けにやさしい言葉で言い換えて」</li>
+                <li>・「○○の締め切り日はいつですか？」</li>
+              </ul>
+            </div>
+            <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+              <h4 class="font-bold text-amber-900 mb-2"><i class="fa-solid fa-magnifying-glass mr-1.5"></i>ここが一番のポイント！</h4>
+              <p class="text-navy-900">
+                回答の中に出てくる小さな数字（<span class="inline-block bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">1</span> <span class="inline-block bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span>）をクリックすると、<strong>元の資料のどこを見て答えたか</strong>がハイライト表示されます。
+              </p>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-between">
+            <button onclick="selectStep(2)" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-navy-900 font-bold rounded-xl transition">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> ステップ2へ戻る
+            </button>
+            <button onclick="goToSection(2)" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow transition">
+              次の「しくみ体験デモ」で試す <i class="fa-solid fa-wand-magic-sparkles ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         セクション3：【目玉機能】しくみ体験シミュレーター
+         ======================================================= -->
+    <section id="sec-2" class="lecture-section space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <h2 class="text-2xl font-black text-navy-900 flex items-center gap-2.5">
+            <span class="w-2 h-8 bg-amber-500 rounded-full"></span>
+            しくみ体験シミュレーター（引用番号クリック体験）
+          </h2>
+          <button onclick="resetSimulator()" class="text-sm font-bold text-slate-600 hover:text-navy-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i>デモをリセット
+          </button>
+        </div>
+        <p class="text-slate-600 mb-6">
+          ① 右側の「質問ボタン」を押して回答を表示 → ② 回答の中の<strong>青い引用番号 <span class="inline-block bg-teal-700 text-white text-xs font-bold px-2 py-0.5 rounded-full">1</span></strong> をクリックすると、左側の資料の該当箇所が黄色く光ります！
+        </p>
+
+        <!-- 2ペイン シミュレーター本体 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- 左ペイン：読み込んだ資料（サンプル：洗濯機の取扱説明書） -->
+          <div class="border-2 border-slate-300 rounded-2xl overflow-hidden flex flex-col bg-white h-[520px]">
+            <div class="bg-slate-100 px-4 py-3 border-b border-slate-300 flex items-center justify-between">
+              <div class="font-bold text-navy-900 flex items-center gap-2">
+                <i class="fa-solid fa-file-pdf text-rose-600"></i>
+                <span>読み込んだ資料：洗濯機「クリーンウォッシュ X1」説明書</span>
+              </div>
+              <span id="highlight-indicator" class="hidden text-xs font-bold bg-amber-400 text-navy-900 px-2.5 py-1 rounded-full animate-bounce">
+                <i class="fa-solid fa-check mr-1"></i>ここを見て答えました！
+              </span>
+            </div>
+            <div id="source-doc-scroll" class="p-5 overflow-y-auto custom-scroll space-y-5 text-slate-800 flex-1">
+              <div class="border-b border-slate-200 pb-3">
+                <h3 class="font-black text-lg text-navy-900">全自動洗濯機 クリーンウォッシュ X1 取扱説明書</h3>
+                <p class="text-sm text-slate-500">第1章：安全にお使いいただくために / 困ったときの対処法</p>
+              </div>
+
+              <!-- 引用箇所 1 -->
+              <div id="src-1" class="source-block p-2 rounded-lg transition">
+                <h4 class="font-bold text-teal-800 mb-1">■ エラー表示「E01」が出たとき</h4>
+                <p>
+                  画面に「E01」が表示された場合は、<strong>排水フィルターの詰まり</strong>が原因です。本体の電源を切り、右下にある排水フィルターのフタを反時計回りに回して外してください。
+                </p>
+              </div>
+
+              <!-- 引用箇所 2 -->
+              <div id="src-2" class="source-block p-2 rounded-lg transition">
+                <h4 class="font-bold text-teal-800 mb-1">■ フィルターのお手入れ手順</h4>
+                <p>
+                  外したフィルターにたまった糸くずやゴミを取り除き、歯ブラシなどを使って水洗いしてください。掃除が終わったら、パッキンがずれていないか確認し、カチッと音がするまで時計回りにしっかり締めて元に戻してください。
+                </p>
+              </div>
+
+              <!-- 引用箇所 3 -->
+              <div id="src-3" class="source-block p-2 rounded-lg transition">
+                <h4 class="font-bold text-teal-800 mb-1">■ 普段のお手入れの目安</h4>
+                <p>
+                  故障を防ぐため、<strong>糸くずフィルターは週に1回</strong>、洗濯槽の自動お掃除コースは<strong>月に1回</strong>を目安に実施することをおすすめします。
+                </p>
+              </div>
+
+              <!-- 引用箇所 4 -->
+              <div id="src-4" class="source-block p-2 rounded-lg transition">
+                <h4 class="font-bold text-teal-800 mb-1">■ 修理のご相談・お問い合わせ窓口</h4>
+                <p>
+                  上記を試してもエラーが消えない場合は、お客様サポートセンターまでご連絡ください。<br>
+                  <strong>電話番号：0120-000-1234（通話無料）</strong><br>
+                  <strong>受付時間：平日 9:00〜18:00 / 土曜 9:00〜17:00</strong>（日曜・祝日は休業）
+                </p>
+              </div>
+
+              <!-- 引用箇所 5 -->
+              <div id="src-5" class="source-block p-2 rounded-lg transition">
+                <h4 class="font-bold text-teal-800 mb-1">■ 保証期間について</h4>
+                <p>
+                  お買い上げ日より<strong>1年間は無償修理</strong>の対象となります。ご連絡の際は、保証書に記載された製造番号をお手元にご用意ください。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右ペイン：Geminiノートブック チャット画面 -->
+          <div class="border-2 border-teal-600 rounded-2xl overflow-hidden flex flex-col bg-slate-50 h-[520px]">
+            <div class="bg-teal-700 text-white px-4 py-3 flex items-center justify-between">
+              <div class="font-bold flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-amber-300"></i>
+                <span>Geminiノートブック チャット画面</span>
+              </div>
+              <span class="text-xs bg-white/20 px-2.5 py-1 rounded-full">ソース：1件選択中</span>
+            </div>
+
+            <!-- チャット表示エリア -->
+            <div id="chat-messages" class="p-5 overflow-y-auto custom-scroll flex-1 space-y-4">
+              <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+                <div class="text-xs font-bold text-teal-700 mb-1"><i class="fa-solid fa-robot mr-1"></i>Geminiノートブック</div>
+                <p class="text-navy-900">
+                  「洗濯機 クリーンウォッシュ X1 説明書」を読み込みました。<br>
+                  下の<strong>質問ボタン</strong>をクリックして、動きを体験してみてください！
+                </p>
+              </div>
+            </div>
+
+            <!-- 質問ボタンエリア -->
+            <div class="bg-white border-t border-slate-200 p-4 space-y-2">
+              <div class="text-xs font-bold text-slate-500 mb-1">▼ クリックして質問してみる</div>
+              <div class="flex flex-col gap-2">
+                <button onclick="askDemo(1)" class="text-left px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-bold text-sm sm:text-base transition flex items-center justify-between">
+                  <span>「エラーE01が出たときの対処法は？」</span>
+                  <i class="fa-solid fa-paper-plane text-sky-600"></i>
+                </button>
+                <button onclick="askDemo(2)" class="text-left px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-bold text-sm sm:text-base transition flex items-center justify-between">
+                  <span>「連絡先と受付時間は？」</span>
+                  <i class="fa-solid fa-paper-plane text-sky-600"></i>
+                </button>
+                <button onclick="askDemo(3)" class="text-left px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 font-bold text-sm sm:text-base transition flex items-center justify-between">
+                  <span>「重要なポイントを3つにまとめて」</span>
+                  <i class="fa-solid fa-paper-plane text-sky-600"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         セクション4：便利機能＆身近な活用アイデア＋質問テンプレート
+         ======================================================= -->
+    <section id="sec-3" class="lecture-section space-y-8">
+      <!-- 初心者がまず試したい便利機能3つ -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-5 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-teal-600 rounded-full"></span>
+          初心者がまず試したい3つの便利機能
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-teal-50/60 border border-teal-200 rounded-2xl p-6">
+            <div class="w-12 h-12 rounded-xl bg-teal-600 text-white flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <h3 class="font-black text-xl text-navy-900 mb-2">自動要約＆FAQ作成</h3>
+            <p class="text-slate-700">資料を入れるだけで全体の概要を自動でまとめます。「よくある質問」や「学習ガイド」もワンクリックで作成可能です。</p>
+          </div>
+          <div class="bg-sky-50/60 border border-sky-200 rounded-2xl p-6">
+            <div class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-headphones"></i>
+            </div>
+            <h3 class="font-black text-xl text-navy-900 mb-2">音声概要（ラジオ風）</h3>
+            <p class="text-slate-700">2人のAIホストがラジオ番組のように掛け合いで資料を解説してくれます。長い文章を読むのが大変なときに耳で聴けます。</p>
+          </div>
+          <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-6">
+            <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-note-sticky"></i>
+            </div>
+            <h3 class="font-black text-xl text-navy-900 mb-2">メモに保存</h3>
+            <p class="text-slate-700">AIの回答で気に入ったものは「メモに保存」ボタンを押しておくと、後からいつでも見返せる付箋のように残せます。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 身近な活用アイデア（クリックで詳細展開） -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-2 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-sky-600 rounded-full"></span>
+          身近な活用アイデア（クリックで詳細を表示）
+        </h2>
+        <p class="text-slate-600 mb-5">日常のこんな場面で役に立ちます。カードをクリックして具体例を見てみましょう。</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- カード1 -->
+          <button onclick="toggleIdea(1)" class="text-left bg-slate-50 hover:bg-slate-100 border-2 border-slate-200 rounded-2xl p-5 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl text-teal-700"><i class="fa-solid fa-plug"></i></span>
+                <i id="idea-icon-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+              </div>
+              <h3 class="font-black text-lg text-navy-900">家電の取扱説明書</h3>
+            </div>
+            <div id="idea-body-1" class="hidden mt-3 pt-3 border-t border-slate-200 text-slate-700 text-sm">
+              冷蔵庫や洗濯機、テレビの説明書PDFをまとめて入れておけば、「エラー番号が出た」「フィルターの掃除方法は？」と聞くだけで、分厚い冊子をめくる手間が省けます。
+            </div>
+          </button>
+
+          <!-- カード2 -->
+          <button onclick="toggleIdea(2)" class="text-left bg-slate-50 hover:bg-slate-100 border-2 border-slate-200 rounded-2xl p-5 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl text-sky-700"><i class="fa-solid fa-suitcase-rolling"></i></span>
+                <i id="idea-icon-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+              </div>
+              <h3 class="font-black text-lg text-navy-900">旅行の計画づくり</h3>
+            </div>
+            <div id="idea-body-2" class="hidden mt-3 pt-3 border-t border-slate-200 text-slate-700 text-sm">
+              行きたい観光地や飲食店のホームページURLを5〜6個入れて、「1泊2日の無理のないモデルコースを作って」「営業時間や定休日を一覧にして」と頼めます。
+            </div>
+          </button>
+
+          <!-- カード3 -->
+          <button onclick="toggleIdea(3)" class="text-left bg-slate-50 hover:bg-slate-100 border-2 border-slate-200 rounded-2xl p-5 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl text-amber-600"><i class="fa-solid fa-people-group"></i></span>
+                <i id="idea-icon-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+              </div>
+              <h3 class="font-black text-lg text-navy-900">会議や地域の資料整理</h3>
+            </div>
+            <div id="idea-body-3" class="hidden mt-3 pt-3 border-t border-slate-200 text-slate-700 text-sm">
+              自治会やサークルの過去の議事録・規約をまとめて入れて、「前回の会議で決まった宿題を一覧にして」「会費のルールはどうなっている？」とすぐ確認できます。
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- そのまま使える質問例（プロンプト）コピー機能付き -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-2 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-teal-600 rounded-full"></span>
+          そのまま使える質問例（クリックでコピー）
+        </h2>
+        <p class="text-slate-600 mb-5">「コピー」ボタンを押して、Geminiノートブックのチャット欄に貼り付けて使えます。</p>
+        <div class="space-y-3" id="prompt-list">
+          <!-- JSで生成・制御してもよいが、見やすさのためHTMLに直接配置 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <span class="font-medium text-navy-900" id="prompt-text-1">この資料の重要なポイントを、箇条書きで3つにまとめてください。</span>
+            <button onclick="copyPrompt(1, this)" class="shrink-0 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-lg transition flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> <span>コピー</span>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <span class="font-medium text-navy-900" id="prompt-text-2">専門用語を使わず、初心者にも分かるやさしい言葉で言い換えてください。</span>
+            <button onclick="copyPrompt(2, this)" class="shrink-0 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-lg transition flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> <span>コピー</span>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <span class="font-medium text-navy-900" id="prompt-text-3">この資料の中で、申し込みの締め切り日や必要な持ち物を一覧にしてください。</span>
+            <button onclick="copyPrompt(3, this)" class="shrink-0 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-lg transition flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> <span>コピー</span>
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <span class="font-medium text-navy-900" id="prompt-text-4">読み込んだ複数の資料を比べて、共通点と違いを表にまとめてください。</span>
+            <button onclick="copyPrompt(4, this)" class="shrink-0 px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm rounded-lg transition flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-copy"></i> <span>コピー</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         セクション5：ミニ練習ワーク＆安心して使うための3つの注意点
+         ======================================================= -->
+    <section id="sec-4" class="lecture-section space-y-8">
+      <!-- ミニ練習ワーク（チェックリスト＆進捗バー） -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="text-2xl font-black text-navy-900 flex items-center gap-2.5">
+            <span class="w-2 h-8 bg-teal-600 rounded-full"></span>
+            やってみよう！3分ミニ練習ワーク
+          </h2>
+          <span id="work-progress-text" class="font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full text-sm">進捗：0 / 4 完了</span>
+        </div>
+
+        <!-- 進捗バー -->
+        <div class="w-full bg-slate-200 rounded-full h-3.5 mb-6 overflow-hidden">
+          <div id="work-progress-bar" class="bg-teal-600 h-3.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- チェックリスト -->
+        <div class="space-y-3">
+          <label class="flex items-start gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-teal-400 bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateWorkProgress()" class="work-checkbox w-6 h-6 mt-0.5 accent-teal-600 rounded cursor-pointer shrink-0">
+            <div>
+              <div class="font-bold text-navy-900">手順1：【準備】気になるWebページのURLをコピーする</div>
+              <div class="text-sm text-slate-600">ニュース記事や、お住まいの自治体のゴミ出しルールなどのページを開いてURLをコピーします。</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-teal-400 bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateWorkProgress()" class="work-checkbox w-6 h-6 mt-0.5 accent-teal-600 rounded cursor-pointer shrink-0">
+            <div>
+              <div class="font-bold text-navy-900">手順2：【読み込み】新しいノートを作り、URLを追加する</div>
+              <div class="text-sm text-slate-600"><span class="font-mono">https://notebook.google.com</span> を開き、「新規作成」→「ウェブサイト」からURLを貼り付けます。</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-teal-400 bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateWorkProgress()" class="work-checkbox w-6 h-6 mt-0.5 accent-teal-600 rounded cursor-pointer shrink-0">
+            <div>
+              <div class="font-bold text-navy-900">手順3：【質問】チャット欄から要約を頼んでみる</div>
+              <div class="text-sm text-slate-600">「このページの内容を、箇条書き3行でわかりやすく教えてください」と入力して送信します。</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-4 p-4 rounded-xl border-2 border-slate-200 hover:border-teal-400 bg-slate-50 cursor-pointer transition">
+            <input type="checkbox" onchange="updateWorkProgress()" class="work-checkbox w-6 h-6 mt-0.5 accent-teal-600 rounded cursor-pointer shrink-0">
+            <div>
+              <div class="font-bold text-navy-900">手順4：【確認】引用番号をクリックして元の文章を確かめる</div>
+              <div class="text-sm text-slate-600">返ってきた答えの横にある小さな番号をクリックし、元ページのどこが参照されたかを確認します。</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- 完了メッセージ -->
+        <div id="work-complete-banner" class="hidden mt-5 p-4 bg-teal-600 text-white rounded-xl font-bold text-center shadow">
+          <i class="fa-solid fa-party-horn mr-2"></i>素晴らしいです！これでGeminiノートブックの基本操作はマスターできました！
+        </div>
+      </div>
+
+      <!-- 安心して使うための3つの注意点 -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+        <h2 class="text-2xl font-black text-navy-900 mb-5 flex items-center gap-2.5">
+          <span class="w-2 h-8 bg-rose-600 rounded-full"></span>
+          安心して使うための3つの注意点
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-6">
+            <div class="flex items-center gap-2 text-rose-700 font-black text-lg mb-2">
+              <i class="fa-solid fa-shield-halved text-2xl"></i>
+              <span>① 個人情報・秘密は入れない</span>
+            </div>
+            <p class="text-navy-900 text-sm sm:text-base">
+              住所録、マイナンバー、パスワード、他人に知られてはいけない個人情報が含まれたファイルはアップロードしないようにしましょう。
+            </p>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-6">
+            <div class="flex items-center gap-2 text-amber-800 font-black text-lg mb-2">
+              <i class="fa-solid fa-magnifying-glass-check text-2xl"></i>
+              <span>② 答えは必ず引用元で確認</span>
+            </div>
+            <p class="text-navy-900 text-sm sm:text-base">
+              資料をもとに答えるとはいえ、AIが読み違える可能性はゼロではありません。重要な日付や金額は、必ず引用番号を押して元の資料で確かめましょう。
+            </p>
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-6">
+            <div class="flex items-center gap-2 text-sky-800 font-black text-lg mb-2">
+              <i class="fa-solid fa-folder-tree text-2xl"></i>
+              <span>③ ノートはテーマごとに分ける</span>
+            </div>
+            <p class="text-navy-900 text-sm sm:text-base">
+              「旅行用」「家電の説明書用」「趣味の資料用」のように、目的別にノートブックを分けておくと、関係ない情報が混ざらず精度が上がります。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       JavaScript：インタラクティブ機能制御
+       ========================================================= -->
+  <script>
+    // 状態管理
+    let currentSection = 0;
+    const totalSections = 5;
+    let isSlideMode = true;
+
+    /**
+     * 文字サイズ切り替え（標準 / 大 / 特大）
+     */
+    function setFontSize(size) {
+      const html = document.documentElement;
+      html.classList.remove('font-size-normal', 'font-size-large', 'font-size-xlarge');
+      html.classList.add('font-size-' + size);
+
+      // ボタンの見た目更新
+      document.querySelectorAll('.font-btn').forEach(btn => {
+        btn.classList.remove('bg-teal-600', 'text-white');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('btn-font-' + size);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-teal-600', 'text-white');
+        activeBtn.classList.remove('text-slate-300');
+      }
+    }
+
+    /**
+     * スライド表示 / 一覧表示の切り替え
+     */
+    function toggleViewMode() {
+      isSlideMode = !isSlideMode;
+      const body = document.body;
+      const label = document.getElementById('view-mode-label');
+      const slideControls = document.getElementById('slide-controls');
+
+      if (isSlideMode) {
+        body.classList.add('slide-mode');
+        label.textContent = '一覧表示にする';
+        slideControls.classList.remove('hidden');
+        goToSection(currentSection);
+      } else {
+        body.classList.remove('slide-mode');
+        label.textContent = 'スライド表示にする';
+        slideControls.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 指定セクションへ移動
+     */
+    function goToSection(index) {
+      if (index < 0 || index >= totalSections) return;
+      currentSection = index;
+
+      // セクションのアクティブ状態更新
+      document.querySelectorAll('.lecture-section').forEach((sec, idx) => {
+        if (idx === currentSection) {
+          sec.classList.add('active-section');
+        } else {
+          sec.classList.remove('active-section');
+        }
+      });
+
+      // ナビゲーションタブの見た目更新
+      document.querySelectorAll('.nav-tab').forEach((tab, idx) => {
+        if (idx === currentSection) {
+          tab.classList.add('bg-white', 'text-navy-900', 'shadow');
+          tab.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        } else {
+          tab.classList.remove('bg-white', 'text-navy-900', 'shadow');
+          tab.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        }
+      });
+
+      // カウンターと前後ボタンの制御
+      document.getElementById('section-counter').textContent = (currentSection + 1) + ' / ' + totalSections;
+      document.getElementById('btn-prev').disabled = (currentSection === 0);
+      document.getElementById('btn-next').disabled = (currentSection === totalSections - 1);
+
+      // スクロール位置の調整
+      if (isSlideMode) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const target = document.getElementById('sec-' + currentSection);
+        if (target) {
+          const headerOffset = 130;
+          const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo({ top: elementPosition - headerOffset, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function prevSection() {
+      if (currentSection > 0) goToSection(currentSection - 1);
+    }
+
+    function nextSection() {
+      if (currentSection < totalSections - 1) goToSection(currentSection + 1);
+    }
+
+    /**
+     * セクション1：「同じ質問をしてみたら？」切り替え
+     */
+    function switchCompare(type) {
+      const btnNormal = document.getElementById('cmp-btn-normal');
+      const btnNotebook = document.getElementById('cmp-btn-notebook');
+      const boxNormal = document.getElementById('cmp-box-normal');
+      const boxNotebook = document.getElementById('cmp-box-notebook');
+
+      if (type === 'normal') {
+        btnNormal.classList.add('bg-white', 'text-navy-900', 'shadow-sm');
+        btnNormal.classList.remove('text-slate-600');
+        btnNotebook.classList.remove('bg-teal-600', 'text-white', 'shadow-sm');
+        btnNotebook.classList.add('text-slate-600');
+        boxNormal.classList.remove('hidden');
+        boxNotebook.classList.add('hidden');
+      } else {
+        btnNotebook.classList.add('bg-teal-600', 'text-white', 'shadow-sm');
+        btnNotebook.classList.remove('text-slate-600');
+        btnNormal.classList.remove('bg-white', 'text-navy-900', 'shadow-sm');
+        btnNormal.classList.add('text-slate-600');
+        boxNotebook.classList.remove('hidden');
+        boxNormal.classList.add('hidden');
+      }
+    }
+
+    /**
+     * セクション2：基本3ステップ切り替え
+     */
+    function selectStep(stepNum) {
+      for (let i = 1; i <= 3; i++) {
+        const tab = document.getElementById('step-tab-' + i);
+        const panel = document.getElementById('step-panel-' + i);
+        const badge = tab.querySelector('span');
+
+        if (i === stepNum) {
+          tab.classList.add('border-teal-600', 'bg-teal-50', 'text-teal-900');
+          tab.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+          badge.classList.add('bg-teal-600', 'text-white');
+          badge.classList.remove('bg-slate-200', 'text-slate-700');
+          panel.classList.remove('hidden');
+        } else {
+          tab.classList.remove('border-teal-600', 'bg-teal-50', 'text-teal-900');
+          tab.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+          badge.classList.remove('bg-teal-600', 'text-white');
+          badge.classList.add('bg-slate-200', 'text-slate-700');
+          panel.classList.add('hidden');
+        }
+      }
+    }
+
+    /**
+     * セクション3：しくみ体験シミュレーター
+     */
+    const demoQA = {
+      1: {
+        question: 'エラーE01が出たときの対処法は？',
+        answer: `
+          「E01」は<strong>排水フィルターの詰まり</strong>が原因です。以下の手順で対処してください。<br><br>
+          1. 本体の電源を切り、右下の排水フィルターのフタを反時計回りに回して外します
+          <button onclick="highlightSource('src-1')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">1</button><br>
+          2. たまった糸くずを取り除いて水洗いし、カチッと音がするまでしっかり締め直してください
+          <button onclick="highlightSource('src-2')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">2</button>
+        `
+      },
+      2: {
+        question: '連絡先と受付時間は？',
+        answer: `
+          お客様サポートセンターの連絡先は以下の通りです。<br><br>
+          ・<strong>電話番号：</strong>0120-000-1234（通話無料）<br>
+          ・<strong>受付時間：</strong>平日 9:00〜18:00 / 土曜 9:00〜17:00（日祝は休業）
+          <button onclick="highlightSource('src-4')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">4</button><br><br>
+          ※お買い上げから1年間は無償修理の対象ですので、ご連絡の際は製造番号をご用意ください
+          <button onclick="highlightSource('src-5')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">5</button>。
+        `
+      },
+      3: {
+        question: '重要なポイントを3つにまとめて',
+        answer: `
+          この説明書の重要ポイントは以下の3点です。<br><br>
+          ・<strong>エラーE01対策：</strong>電源を切って排水フィルターを掃除する
+          <button onclick="highlightSource('src-1')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">1</button><br>
+          ・<strong>普段のお手入れ：</strong>糸くずフィルターは週1回、洗濯槽は月1回掃除する
+          <button onclick="highlightSource('src-3')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">3</button><br>
+          ・<strong>サポートと保証：</strong>困ったら平日・土曜に無料電話へ。1年間は無償修理
+          <button onclick="highlightSource('src-4')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">4</button>
+          <button onclick="highlightSource('src-5')" class="inline-flex items-center justify-center bg-teal-700 hover:bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full ml-1 transition shadow cursor-pointer" title="元の資料を確認">5</button>
+        `
+      }
+    };
+
+    function askDemo(id) {
+      const chatBox = document.getElementById('chat-messages');
+      const data = demoQA[id];
+      if (!data) return;
+
+      // ユーザーの質問バブルを追加
+      const userBubble = document.createElement('div');
+      userBubble.className = 'flex justify-end';
+      userBubble.innerHTML = `
+        <div class="bg-sky-600 text-white rounded-2xl rounded-tr-sm px-4 py-2.5 max-w-[85%] font-bold shadow-sm">
+          ${data.question}
+        </div>
+      `;
+      chatBox.appendChild(userBubble);
+
+      // AIの回答バブルを追加
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'bg-white border border-teal-200 rounded-2xl rounded-tl-sm p-4 shadow-sm';
+      aiBubble.innerHTML = `
+        <div class="text-xs font-bold text-teal-700 mb-1.5 flex items-center justify-between">
+          <span><i class="fa-solid fa-robot mr-1"></i>Geminiノートブック</span>
+          <span class="text-amber-600 font-bold">↓ 番号を押してみよう！</span>
+        </div>
+        <div class="text-navy-900 leading-relaxed">${data.answer}</div>
+      `;
+      chatBox.appendChild(aiBubble);
+
+      // チャット欄を一番下へスクロール
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function highlightSource(sourceId) {
+      // 既存のハイライトをクリア
+      document.querySelectorAll('.source-block').forEach(el => {
+        el.classList.remove('source-highlight');
+      });
+
+      const target = document.getElementById(sourceId);
+      const container = document.getElementById('source-doc-scroll');
+      const indicator = document.getElementById('highlight-indicator');
+
+      if (target && container) {
+        // アニメーション再発火のためリフロー
+        void target.offsetWidth;
+        target.classList.add('source-highlight');
+
+        // 左ペイン内で該当箇所へスムーズスクロール
+        const targetTop = target.offsetTop - container.offsetTop - 20;
+        container.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+        // 「ここを見て答えました！」バッジを表示
+        indicator.classList.remove('hidden');
+      }
+    }
+
+    function resetSimulator() {
+      const chatBox = document.getElementById('chat-messages');
+      chatBox.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+          <div class="text-xs font-bold text-teal-700 mb-1"><i class="fa-solid fa-robot mr-1"></i>Geminiノートブック</div>
+          <p class="text-navy-900">
+            「洗濯機 クリーンウォッシュ X1 説明書」を読み込みました。<br>
+            下の<strong>質問ボタン</strong>をクリックして、動きを体験してみてください！
+          </p>
+        </div>
+      `;
+      document.querySelectorAll('.source-block').forEach(el => {
+        el.classList.remove('source-highlight');
+      });
+      document.getElementById('highlight-indicator').classList.add('hidden');
+      document.getElementById('source-doc-scroll').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * セクション4：活用アイデアの詳細展開
+     */
+    function toggleIdea(num) {
+      const body = document.getElementById('idea-body-' + num);
+      const icon = document.getElementById('idea-icon-' + num);
+      if (body.classList.contains('hidden')) {
+        body.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+      }
+    }
+
+    /**
+     * セクション4：プロンプトのコピー機能（iFrame環境でも動作するexecCommandを使用）
+     */
+    function copyPrompt(num, btnElement) {
+      const textEl = document.getElementById('prompt-text-' + num);
+      if (!textEl) return;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textEl.textContent.trim();
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const originalHTML = btnElement.innerHTML;
+        btnElement.innerHTML = '<i class="fa-solid fa-check"></i> <span>コピーしました！</span>';
+        btnElement.classList.remove('bg-teal-600', 'hover:bg-teal-700');
+        btnElement.classList.add('bg-amber-500', 'hover:bg-amber-600');
+        setTimeout(() => {
+          btnElement.innerHTML = originalHTML;
+          btnElement.classList.add('bg-teal-600', 'hover:bg-teal-700');
+          btnElement.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+        }, 2000);
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * セクション5：ミニ練習ワークの進捗バー更新
+     */
+    function updateWorkProgress() {
+      const checkboxes = document.querySelectorAll('.work-checkbox');
+      const total = checkboxes.length;
+      let checked = 0;
+      checkboxes.forEach(cb => { if (cb.checked) checked++; });
+
+      const percent = Math.round((checked / total) * 100);
+      document.getElementById('work-progress-bar').style.width = percent + '%';
+      document.getElementById('work-progress-text').textContent = `進捗：${checked} / ${total} 完了`;
+
+      const banner = document.getElementById('work-complete-banner');
+      if (checked === total) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', () => {
+      goToSection(0);
+    });
+  </script>
+</body>
+</html>
