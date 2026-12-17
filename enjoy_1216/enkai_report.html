@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【活動報告】笑顔とAI談義が弾んだ年末懇親会！｜PC・スマホ研究会（エンジョイコース）</title>
+    
+    <!-- Tailwind CSS の読み込み -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter と Noto Sans JP / Noto Serif JP の読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind カスタム設定 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    },
+                    colors: {
+                        washi: '#FAF8F5',      /* 和紙のような温かみのある背景色 */
+                        sumi: '#2D3134',       /* 読みやすい柔らかな墨色 */
+                        matsu: '#1F514C',      /* 落ち着いた和モダンの深緑 */
+                        matsuLight: '#EBF3F2', /* 深緑の淡いアクセント背景 */
+                        kohaku: '#B86B35',     /* 温かみのある琥珀・テラコッタ色 */
+                        kohakuLight: '#FDF4EC' /* 琥珀色の淡い背景 */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 補助スタイル（文字サイズ変更・ライトボックスアニメーション等） -->
+    <style>
+        /* ルートの文字サイズ切り替え用クラス */
+        html.font-size-normal { font-size: 16px; }
+        html.font-size-large { font-size: 18.5px; }
+        html.font-size-xlarge { font-size: 21px; }
+
+        /* 画像ホバー時の滑らかなズーム効果 */
+        .photo-zoom {
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .photo-card:hover .photo-zoom {
+            transform: scale(1.03);
+        }
+
+        /* トースト通知のアニメーション */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: fadeUp 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-washi text-sumi font-sans antialiased leading-relaxed selection:bg-matsu selection:text-white">
+
+    <!-- ==========================================
+         ヘッダー（固定ナビゲーション＆文字サイズ変更）
+         ========================================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <!-- サイトブランド -->
+            <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-matsu text-white flex items-center justify-center shadow-sm group-hover:bg-teal-800 transition-colors">
+                    <!-- ノートPCアイコン（SVG） -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="block text-xs text-stone-500 font-medium tracking-wider">いきいき同窓会</span>
+                    <span class="block text-sm sm:text-base font-bold text-matsu">PC・スマホ研究会</span>
+                </div>
+            </a>
+
+            <!-- 文字サイズ変更コントロール（シニア世代にも配慮したユニバーサル設計） -->
+            <div class="flex items-center gap-1.5 bg-stone-100 p-1 rounded-xl border border-stone-200" role="group" aria-label="文字サイズの切り替え">
+                <span class="hidden sm:inline text-xs font-medium text-stone-500 pl-2 pr-1">文字サイズ</span>
+                <button type="button" onclick="setFontSize('normal')" id="btn-font-normal"
+                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-matsu text-white shadow-sm">
+                    標準
+                </button>
+                <button type="button" onclick="setFontSize('large')" id="btn-font-large"
+                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-stone-600 hover:bg-white">
+                    大
+                </button>
+                <button type="button" onclick="setFontSize('xlarge')" id="btn-font-xlarge"
+                    class="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-stone-600 hover:bg-white">
+                    特大
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         メインコンテンツ領域
+         ========================================== -->
+    <main id="top" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- 記事ヘッダー（タイトル・メタ情報・集合写真） -->
+        <article>
+            <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+                <!-- カテゴリタグ -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-matsu text-white tracking-wide shadow-sm">
+                        活動報告
+                    </span>
+                    <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-bold bg-kohakuLight text-kohaku border border-amber-200/70">
+                        エンジョイコース
+                    </span>
+                </div>
+
+                <!-- メインタイトル -->
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-stone-900 leading-snug tracking-tight mb-4">
+                    笑顔とAI談義が弾んだ年末懇親会！
+                </h1>
+                <p class="text-stone-600 text-sm sm:text-base font-medium">
+                    〜 今年のパソコン・スマホライフを振り返り、来年度の学びへつなぐひととき 〜
+                </p>
+            </div>
+
+            <!-- 開催概要カード -->
+            <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm p-5 sm:p-6 mb-8">
+                <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-sm">
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-matsuLight text-matsu flex items-center justify-center shrink-0">
+                            <!-- カレンダーアイコン -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-bold text-stone-400 uppercase tracking-wider">開催日時</dt>
+                            <dd class="font-bold text-stone-800 mt-0.5">2026年12月16日（水）<br class="hidden sm:inline">13:00〜</dd>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-kohakuLight text-kohaku flex items-center justify-center shrink-0">
+                            <!-- 場所アイコン -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-bold text-stone-400 uppercase tracking-wider">会場</dt>
+                            <dd class="font-bold text-stone-800 mt-0.5">和食処「木曽路」</dd>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-matsuLight text-matsu flex items-center justify-center shrink-0">
+                            <!-- 人数アイコン -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <dt class="text-xs font-bold text-stone-400 uppercase tracking-wider">参加メンバー</dt>
+                            <dd class="font-bold text-stone-800 mt-0.5">16名（エンジョイコース等）</dd>
+                        </div>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- メイン集合写真（クリックで拡大可能） -->
+            <figure class="mb-10 sm:mb-12">
+                <div class="photo-card relative overflow-hidden rounded-3xl shadow-md border border-stone-200 bg-stone-100 cursor-pointer group"
+                     onclick="openLightbox(this.querySelector('img'))">
+                    <img src="IMG_7951.JPG"
+                         alt="和食処木曽路での懇親会に参加したPC・スマホ研究会のメンバー16名の集合写真"
+                         onerror="this.onerror=null; this.src='https://placehold.co/1200x800/EBF3F2/1F514C?text=IMG_7951.JPG+%28%E9%9B%86%E5%90%88%E5%86%99%E7%9C%9F%29';"
+                         class="photo-zoom w-full h-auto max-h-[540px] object-cover">
+                    <div class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs font-medium px-3 py-1.5 rounded-full flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+                        </svg>
+                        拡大して見る
+                    </div>
+                </div>
+                <figcaption class="mt-3 text-center text-sm text-stone-500">
+                    美味しい料理と食後のコーヒーを囲みながら、笑顔があふれた参加メンバー一同
+                </figcaption>
+            </figure>
+
+            <!-- 導入文（リード） -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/70 mb-10">
+                <p class="text-base sm:text-lg leading-loose text-stone-700">
+                    12月16日（水）13時より、和食処「木曽路」にてPC・スマホ研究会（エンジョイコース）の年末懇親会を開催しました。当日は16名のメンバーが集まり、美味しい食事と温かいコーヒーを囲みながら、今年1年のパソコン・スマホライフを振り返る和やかなひとときを過ごしました。
+                </p>
+                <p class="text-base sm:text-lg leading-loose text-stone-700 mt-4">
+                    会では、話題の生成AI（Gemini）を暮らしや地域活動に活かしたうれしい成果から、思わず会場が沸いた失敗談、そして来年度に向けた学習の悩みまで、メンバーそれぞれの本音が飛び交う充実した時間となりました。
+                </p>
+
+                <!-- ページ内目次（クイックナビゲーション） -->
+                <nav aria-label="記事の目次" class="mt-7 pt-6 border-t border-stone-100">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-wider mb-3">この記事のトピック</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a href="#section-1" class="flex items-center gap-2.5 p-3 rounded-xl bg-matsuLight/70 hover:bg-matsuLight text-matsu font-bold text-sm transition-colors">
+                            <span class="w-6 h-6 rounded-full bg-matsu text-white text-xs flex items-center justify-center shrink-0">1</span>
+                            <span>暮らしで活きるAI活用</span>
+                        </a>
+                        <a href="#section-2" class="flex items-center gap-2.5 p-3 rounded-xl bg-kohakuLight/80 hover:bg-kohakuLight text-kohaku font-bold text-sm transition-colors">
+                            <span class="w-6 h-6 rounded-full bg-kohaku text-white text-xs flex items-center justify-center shrink-0">2</span>
+                            <span>笑いと解決エピソード</span>
+                        </a>
+                        <a href="#section-3" class="flex items-center gap-2.5 p-3 rounded-xl bg-stone-100 hover:bg-stone-200/70 text-stone-700 font-bold text-sm transition-colors">
+                            <span class="w-6 h-6 rounded-full bg-stone-600 text-white text-xs flex items-center justify-center shrink-0">3</span>
+                            <span>本音の悩みと来年の抱負</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- ==========================================
+                 セクション1：AI・パソコン活用の成果
+                 ========================================== -->
+            <section id="section-1" class="scroll-mt-24 mb-14">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-2xl bg-matsu text-white font-serif font-bold text-lg flex items-center justify-center shadow-sm shrink-0">1</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 leading-snug">
+                        暮らしや地域で活きる！AI・パソコン活用のうれしい成果
+                    </h2>
+                </div>
+
+                <p class="text-stone-700 leading-loose mb-6">
+                    今年の話題の中心は、やはり生成AI（Gemini）をはじめとするデジタルツールの実践的な活用でした。懇親会の席でもノートパソコンを開いて語り合う姿が見られるなど、日々の学びを楽しむ熱意にあふれていました。
+                </p>
+
+                <!-- 写真：PCを囲むツーショット -->
+                <figure class="mb-8">
+                    <div class="photo-card relative overflow-hidden rounded-2xl shadow-sm border border-stone-200 bg-stone-100 cursor-pointer group"
+                         onclick="openLightbox(this.querySelector('img'))">
+                        <img src="image_a51ebc.jpg"
+                             alt="懇親会の席でノートパソコンを前に笑顔で語り合うメンバー"
+                             onerror="this.onerror=null; this.src='https://placehold.co/1000x660/EBF3F2/1F514C?text=image_a51ebc.jpg+%28PC%E3%82%92%E5%9B%B2%E3%82%80%E6%A7%98%E5%AD%90%29';"
+                             class="photo-zoom w-full h-auto max-h-[460px] object-cover">
+                    </div>
+                    <figcaption class="mt-2.5 text-center text-sm text-stone-500">
+                        懇親会の席でもPCを囲んで情報交換。デジタルを楽しむ姿勢は尽きません
+                    </figcaption>
+                </figure>
+
+                <!-- 成果トピックカード（3項目） -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <!-- カード1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80 flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-matsuLight text-matsu flex items-center justify-center mb-4">
+                            <!-- ポスター・新聞アイコン -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-stone-900 mb-2.5">地域や仲間のための広報づくり</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed flex-grow">
+                            「普通のチラシでは読まれないかも」とAIに相談しながら漫画形式の案内を作成し、ホームページへスムーズに誘導する工夫をした事例や、これまでExcelで苦労していた防災訓練・太極拳のポスターをAIとWordで作成し、地域の子どもたちから大好評を得た報告がありました。
+                        </p>
+                    </div>
+
+                    <!-- カード2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80 flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-kohakuLight text-kohaku flex items-center justify-center mb-4">
+                            <!-- 写真・笑顔アイコン -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-stone-900 mb-2.5">家族を笑顔にした写真加工</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed flex-grow">
+                            地域の集合写真に看板や名前を入れて驚かれた話のほか、リハビリ中のご家族との旅行写真から杖を消し、素敵な着物姿に加工して見せたところ大変喜ばれたという心温まるエピソードが共有されました。「相手に喜ばれる活用」が学びの原動力になっています。
+                        </p>
+                    </div>
+
+                    <!-- カード3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80 flex flex-col">
+                        <div class="w-11 h-11 rounded-xl bg-matsuLight text-matsu flex items-center justify-center mb-4">
+                            <!-- ひらめきアイコン -->
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-lg text-stone-900 mb-2.5">試行錯誤を楽しむ挑戦心</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed flex-grow">
+                            AIに「もう少し難しくして」と注文を重ねてカードゲームを作って楽しんだり、専用機能で「旅のしおり」に写真を入れることに挑戦して機能の特性を学んだりと、失敗を恐れずまずは試してみる前向きな姿勢が印象的でした。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 セクション2：リアルなつまずきと解決エピソード
+                 ========================================== -->
+            <section id="section-2" class="scroll-mt-24 mb-14">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-2xl bg-kohaku text-white font-serif font-bold text-lg flex items-center justify-center shadow-sm shrink-0">2</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 leading-snug">
+                        思わず大笑い！リアルな「つまずき」と解決エピソード
+                    </h2>
+                </div>
+
+                <p class="text-stone-700 leading-loose mb-6">
+                    成功体験だけでなく、日々のちょっとした失敗談や困りごとをみんなで笑い飛ばし、その場で解決のヒントを出し合えるのも、この研究会の大きな魅力です。
+                </p>
+
+                <!-- エピソードボックス -->
+                <div class="space-y-5 mb-8">
+                    <!-- エピソード1：年賀状印刷 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80">
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-matsuLight text-matsu">解決事例</span>
+                            <h3 class="font-bold text-lg text-stone-900">年賀状印刷のミステリーを解決！</h3>
+                        </div>
+                        <p class="text-stone-700 leading-relaxed">
+                            来年の干支（未年）の年賀状を印刷しようとしたところ、「プリンターも画面もハガキ設定にしたのに、半分しか印刷されない」というトラブルが発生。原因を調べて相談したところ、パソコン内部の印刷設定が<strong>「A4サイズ」のままになっていた</strong>ことが判明し、無事にハガキ全体へ綺麗に印刷できたという体験談には、複数のメンバーから共感の声が上がりました。
+                        </p>
+                    </div>
+
+                    <!-- エピソード2：音声変更＆指紋認証 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-stone-200/80">
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-kohakuLight text-kohaku">相談＆珍回答</span>
+                            <h3 class="font-bold text-lg text-stone-900">スマホ音声の変更から、AIのユーモラスな回答まで</h3>
+                        </div>
+                        <p class="text-stone-700 leading-relaxed mb-4">
+                            「スマホの返答が男性の声なので、自宅で家族から『誰と喋っているの？』と聞かれてしまう」という微笑ましい相談には、周囲から「設定画面から簡単に女性の声に変えられるよ」と即座に温かいフォローが入りました。
+                        </p>
+                        <!-- 会場が沸いたAIの珍回答ハイライト -->
+                        <div class="bg-kohakuLight/70 border-l-4 border-kohaku rounded-r-xl p-4 sm:p-5">
+                            <p class="text-sm sm:text-base text-stone-800 leading-relaxed">
+                                さらに、ネット銀行のセキュリティ登録で指紋認証が5本すべて弾かれてしまったメンバーが、思わずAIに<strong>「私の指紋なくなったの？」</strong>と尋ねたところ……
+                            </p>
+                            <p class="mt-2 font-bold text-kohaku text-base sm:text-lg">
+                                「そうじゃないと思うけれど、10本全部試してみて。その次は足の指も」
+                            </p>
+                            <p class="mt-2 text-sm text-stone-600">
+                                という予想外の返答が返ってきたエピソードに会場全体が大爆笑！「手の乾燥が原因かもね」と優しいアドバイスも飛び交いました。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 写真2枚横並びギャラリー -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <figure>
+                        <div class="photo-card relative overflow-hidden rounded-2xl shadow-sm border border-stone-200 bg-stone-100 cursor-pointer aspect-[4/3]"
+                             onclick="openLightbox(this.querySelector('img'))">
+                            <img src="IMG_7948.JPG"
+                                 alt="テーブルでピースサインや笑顔を見せるメンバーたち"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/FDF4EC/B86B35?text=IMG_7948.JPG+%28%E8%AB%87%E7%AC%91%E3%81%AE%E6%A7%98%E5%AD%901%29';"
+                                 class="photo-zoom w-full h-full object-cover">
+                        </div>
+                    </figure>
+                    <figure>
+                        <div class="photo-card relative overflow-hidden rounded-2xl shadow-sm border border-stone-200 bg-stone-100 cursor-pointer aspect-[4/3]"
+                             onclick="openLightbox(this.querySelector('img'))">
+                            <img src="IMG_7947.JPG"
+                                 alt="窓際のテーブルでカメラに手を振る笑顔のメンバーたち"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/FDF4EC/B86B35?text=IMG_7947.JPG+%28%E8%AB%87%E7%AC%91%E3%81%AE%E6%A7%98%E5%AD%902%29';"
+                                 class="photo-zoom w-full h-full object-cover">
+                        </div>
+                    </figure>
+                </div>
+                <p class="mt-3 text-center text-sm text-stone-500">
+                    テーブルごとに盛り上がる近況報告。AIのユーモラスな回答に笑顔が絶えません
+                </p>
+            </section>
+
+            <!-- ==========================================
+                 セクション3：本音の悩みと来年度への抱負
+                 ========================================== -->
+            <section id="section-3" class="scroll-mt-24 mb-14">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-10 h-10 rounded-2xl bg-stone-700 text-white font-serif font-bold text-lg flex items-center justify-center shadow-sm shrink-0">3</span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 leading-snug">
+                        悩みも本音で共有。「来年も一緒に楽しもう！」
+                    </h2>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-stone-200/80 mb-8 space-y-5">
+                    <p class="text-stone-700 leading-loose">
+                        昨年より音声入力がスムーズにできるようになった成長実感がある一方で、「AIを使う前のパソコン基本操作にまだ不安がある」「復習しないとすぐに忘れてしまう」といった率直な悩みも共有されました。
+                    </p>
+                    <p class="text-stone-700 leading-loose">
+                        これに対し、仲間からは<strong>「上達している人は、ハガキや表紙づくりなど『人に見せて喜ばれる場（アウトプット）』を持っている」「同窓会のお手伝いなどに一緒に参加しながら、楽しく力をつけていこう」</strong>という心強いエールが送られました。「毎回宿題を出そうか？」「ストレスが溜まる！」と冗談を交わすなど、気兼ねなく本音を話せる温かい空気に包まれていました。
+                    </p>
+
+                    <!-- 同窓会・クラブ活動への協力呼びかけ -->
+                    <div class="bg-matsuLight/60 rounded-2xl p-5 border border-teal-200/60">
+                        <h3 class="font-bold text-matsu flex items-center gap-2 mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+                            </svg>
+                            仲間づくり・活動サポートの広がり
+                        </h3>
+                        <p class="text-sm text-stone-700 leading-relaxed">
+                            会の中では、「大人の社会見学＆美食倶楽部」の企画・運営協力のお願いや、「いきいき同窓会」全体を支える活動への参加呼びかけも行われました。エンジョイコースで培ったデジタルの力を、同窓会や地域活動の場でも楽しく活かしていく機運が高まっています。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 写真2枚横並びギャラリー -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <figure>
+                        <div class="photo-card relative overflow-hidden rounded-2xl shadow-sm border border-stone-200 bg-stone-100 cursor-pointer aspect-[4/3]"
+                             onclick="openLightbox(this.querySelector('img'))">
+                            <img src="IMG_7950.JPG"
+                                 alt="食後のコーヒーを囲みながら穏やかに語り合うメンバーたち"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/EBF3F2/1F514C?text=IMG_7950.JPG+%28%E8%AA%9E%E3%82%89%E3%81%84%E3%81%AE%E6%99%82%E9%96%931%29';"
+                                 class="photo-zoom w-full h-full object-cover">
+                        </div>
+                    </figure>
+                    <figure>
+                        <div class="photo-card relative overflow-hidden rounded-2xl shadow-sm border border-stone-200 bg-stone-100 cursor-pointer aspect-[4/3]"
+                             onclick="openLightbox(this.querySelector('img'))">
+                            <img src="IMG_7949.JPG"
+                                 alt="食事と会話を楽しむ和やかな雰囲気のツーショット"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/EBF3F2/1F514C?text=IMG_7949.JPG+%28%E8%AA%9E%E3%82%89%E3%81%84%E3%81%AE%E6%99%82%E9%96%932%29';"
+                                 class="photo-zoom w-full h-full object-cover">
+                        </div>
+                    </figure>
+                </div>
+                <p class="mt-3 text-center text-sm text-stone-500">
+                    食後のコーヒーを片手に、来年度の抱負や学びの悩みをじっくり語り合いました
+                </p>
+            </section>
+
+            <!-- ==========================================
+                 おわりに（結びのメッセージ＆シェアボタン）
+                 ========================================== -->
+            <section class="bg-gradient-to-br from-matsu to-teal-900 text-white rounded-3xl p-7 sm:p-10 shadow-md mb-10">
+                <h2 class="font-serif text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2.5">
+                    <span>おわりに</span>
+                    <span class="h-px flex-grow bg-white/25 ml-2"></span>
+                </h2>
+                <p class="text-teal-50/95 leading-loose text-base sm:text-lg mb-4">
+                    「新しいことに挑戦して記憶を保ちたい」「少しずつでも来年も続けたい」という前向きな声が多く聞かれた今回の懇親会。来年度はWordやExcelの基本に立ち返る機会も取り入れながら、メンバー同士で教え合い、楽しみながらデジタルライフをさらに充実させていく予定です。
+                </p>
+                <p class="text-teal-100 font-bold text-base sm:text-lg">
+                    ご参加いただいた皆さま、楽しく温かい時間をありがとうございました！
+                </p>
+
+                <!-- アクションボタン -->
+                <div class="mt-7 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <button type="button" onclick="copyPageLink()"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-matsu font-bold text-sm hover:bg-teal-50 transition-colors shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        この記事のURLをコピー
+                    </button>
+                    <a href="#top" class="inline-flex items-center gap-1.5 text-sm font-medium text-teal-100 hover:text-white transition-colors">
+                        <span>ページの先頭へ戻る</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                        </svg>
+                    </a>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- ==========================================
+         フッター
+         ========================================== -->
+    <footer class="bg-white border-t border-stone-200 py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="font-bold text-matsu text-sm mb-1">いきいき同窓会｜PC・スマホ研究会（エンジョイコース）</p>
+            <p class="text-xs text-stone-400">&copy; 2026 Ikiiki Alumni Association PC &amp; Smartphone Study Group.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         写真拡大用ライトボックス（モーダル）
+         ========================================== -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+         onclick="closeLightbox(event)" role="dialog" aria-modal="true" aria-label="写真の拡大表示">
+        <button type="button" onclick="closeLightbox(null, true)" aria-label="閉じる"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <div class="max-w-5xl max-h-[88vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[78vh] rounded-xl shadow-2xl object-contain">
+            <p id="lightbox-caption" class="mt-3 text-white/90 text-sm sm:text-base text-center px-4"></p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         トースト通知（メッセージ表示用）
+         ========================================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white text-sm font-medium px-5 py-3 rounded-full shadow-lg">
+        URLをクリップボードにコピーしました
+    </div>
+
+    <!-- ==========================================
+         JavaScript（文字サイズ切替・ライトボックス・URLコピー）
+         ========================================== -->
+    <script>
+        /**
+         * ルートの文字サイズを切り替える関数
+         * @param {'normal'|'large'|'xlarge'} size
+         */
+        function setFontSize(size) {
+            try {
+                const htmlEl = document.documentElement;
+                htmlEl.classList.remove('font-size-normal', 'font-size-large', 'font-size-xlarge');
+                htmlEl.classList.add('font-size-' + size);
+
+                // ボタンのアクティブ状態を更新
+                const sizes = ['normal', 'large', 'xlarge'];
+                sizes.forEach(function (s) {
+                    const btn = document.getElementById('btn-font-' + s);
+                    if (!btn) return;
+                    if (s === size) {
+                        btn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all bg-matsu text-white shadow-sm';
+                    } else {
+                        btn.className = 'px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all text-stone-600 hover:bg-white';
+                    }
+                });
+            } catch (error) {
+                console.error('文字サイズの変更中にエラーが発生しました:', error);
+            }
+        }
+
+        /**
+         * クリックした写真を拡大表示（ライトボックス）する関数
+         * @param {HTMLImageElement} imgEl
+         */
+        function openLightbox(imgEl) {
+            try {
+                if (!imgEl) return;
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                const lightboxCaption = document.getElementById('lightbox-caption');
+
+                lightboxImg.src = imgEl.src;
+                lightboxImg.alt = imgEl.alt;
+                lightboxCaption.textContent = imgEl.alt;
+
+                lightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } catch (error) {
+                console.error('写真の拡大表示中にエラーが発生しました:', error);
+            }
+        }
+
+        /**
+         * ライトボックスを閉じる関数
+         * @param {MouseEvent|null} event
+         * @param {boolean} forceClose
+         */
+        function closeLightbox(event, forceClose) {
+            try {
+                const lightbox = document.getElementById('lightbox');
+                if (forceClose || (event && event.target === lightbox)) {
+                    lightbox.classList.add('hidden');
+                    document.body.style.overflow = '';
+                }
+            } catch (error) {
+                console.error('ライトボックスを閉じる際にエラーが発生しました:', error);
+            }
+        }
+
+        // ESCキーでライトボックスを閉じられるようにする
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeLightbox(null, true);
+            }
+        });
+
+        /**
+         * ページURLをクリップボードにコピーし、トースト通知を表示する関数
+         * iFrame環境でも動作するよう document.execCommand('copy') を使用
+         */
+        function copyPageLink() {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = window.location.href;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                showToast('記事のURLをコピーしました');
+            } catch (error) {
+                console.error('URLのコピーに失敗しました:', error);
+                showToast('コピーできませんでした');
+            }
+        }
+
+        /**
+         * 画面下部にトーストメッセージを表示する関数
+         * @param {string} message
+         */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('toast-show');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                toast.classList.add('hidden');
+                toast.classList.remove('toast-show');
+            }, 2800);
+        }
+
+        // 初期表示時の文字サイズ設定
+        window.onload = function () {
+            setFontSize('normal');
+        };
+    </script>
+</body>
+</html>
