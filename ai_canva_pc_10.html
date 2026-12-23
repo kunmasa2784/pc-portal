@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ja" class="text-size-normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>シニアのための生成AI・Canva入門｜PC基礎スキル10講座</title>
+  <!-- Google Fonts: Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            navy: {
+              DEFAULT: '#1E3A5F',
+              dark: '#142842',
+              light: '#EEF4FA'
+            },
+            forest: {
+              DEFAULT: '#166534',
+              light: '#ECFDF5'
+            },
+            warmorange: {
+              DEFAULT: '#C2410C',
+              bright: '#EA580C',
+              light: '#FFF7ED'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 文字サイズ切替用ベース設定 */
+    html.text-size-normal { font-size: 16px; }
+    html.text-size-large  { font-size: 19px; }
+    html.text-size-xlarge { font-size: 22px; }
+
+    body {
+      background-color: #FAF8F5;
+      color: #1e293b;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* キーボードキー風の装飾 */
+    kbd {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-family: inherit;
+      font-size: 0.9em;
+      font-weight: 700;
+      color: #1E3A5F;
+      background-color: #ffffff;
+      border: 2px solid #94a3b8;
+      border-bottom-width: 4px;
+      border-radius: 0.45rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      margin: 0 0.15rem;
+      vertical-align: middle;
+    }
+
+    /* タブのアクティブ状態 */
+    .nav-tab {
+      transition: all 0.2s ease;
+    }
+    .nav-tab.active {
+      background-color: #1E3A5F;
+      color: #ffffff;
+      border-color: #1E3A5F;
+      box-shadow: 0 4px 10px rgba(30, 58, 95, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* ドラッグ＆ドロップ用のスタイル */
+    .draggable-item {
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .draggable-item:active {
+      cursor: grabbing;
+      transform: scale(1.04);
+    }
+    .drop-zone {
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      background-color: #FFF7ED;
+      border-color: #EA580C;
+    }
+
+    /* トースト通知 */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    /* 印刷用スタイル（早見表をA4に綺麗に印刷） */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-section {
+        display: block !important;
+      }
+      .tab-panel {
+        display: none !important;
+      }
+      #panel-cheatsheet {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      table {
+        page-break-inside: auto;
+        font-size: 11px !important;
+      }
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== ヘッダー（常時アクセス可能） ==================== -->
+  <header class="no-print sticky top-0 z-40 bg-white border-b-2 border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- タイトル -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-navy text-white flex items-center justify-center text-2xl font-black shrink-0 shadow-sm" aria-hidden="true">
+            10
+          </div>
+          <div>
+            <h1 class="text-lg md:text-xl font-black text-navy leading-tight">
+              シニアのための生成AI・Canva入門
+            </h1>
+            <p class="text-xs md:text-sm text-slate-600 font-medium">
+              絶対に身に着けておくべきPC基礎スキル10講座
+            </p>
+          </div>
+        </div>
+
+        <!-- 文字サイズ切替ボタン -->
+        <div class="flex items-center gap-2 bg-cream px-3 py-2 rounded-xl border border-slate-300 self-start md:self-auto" role="group" aria-label="文字サイズの切り替え">
+          <span class="text-xs font-bold text-slate-700 mr-1">文字サイズ：</span>
+          <button type="button" onclick="setFontSize('normal')" id="btn-font-normal"
+            class="px-3 py-1.5 rounded-lg text-sm font-bold border-2 border-navy bg-navy text-white transition">
+            標準
+          </button>
+          <button type="button" onclick="setFontSize('large')" id="btn-font-large"
+            class="px-3 py-1.5 rounded-lg text-sm font-bold border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition">
+            大
+          </button>
+          <button type="button" onclick="setFontSize('xlarge')" id="btn-font-xlarge"
+            class="px-3 py-1.5 rounded-lg text-sm font-bold border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition">
+            特大
+          </button>
+        </div>
+      </div>
+
+      <!-- 学習進捗バー -->
+      <div class="mt-3 pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-2">
+        <div class="flex items-center justify-between sm:justify-start gap-2 min-w-fit">
+          <span class="text-sm font-bold text-navy">📊 10スキル習得度：</span>
+          <span id="progress-text" class="text-base font-black text-forest">0 / 10 完了</span>
+        </div>
+        <div class="flex-1 bg-slate-200 rounded-full h-4 overflow-hidden border border-slate-300">
+          <div id="progress-bar" class="bg-forest h-full rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+        </div>
+        <button type="button" onclick="openResetModal()" class="text-xs text-slate-500 hover:text-warmorange underline self-end sm:self-auto">
+          進捗をリセット
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== メインナビゲーション（大きなタブ） ==================== -->
+  <nav class="no-print bg-navy-light border-b border-slate-200 py-3 px-4" aria-label="講座の章切り替え">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+      <button type="button" onclick="switchTab('map')" id="tab-map"
+        class="nav-tab active px-3 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-bold text-sm md:text-base text-center leading-snug">
+        🗺️ 全体マップ<br><span class="text-xs font-normal opacity-90">はじめに</span>
+      </button>
+      <button type="button" onclick="switchTab('ch1')" id="tab-ch1"
+        class="nav-tab px-3 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-bold text-sm md:text-base text-center leading-snug">
+        🖥️ 第1章<br><span class="text-xs font-normal opacity-90">作業の舞台(1〜3)</span>
+      </button>
+      <button type="button" onclick="switchTab('ch2')" id="tab-ch2"
+        class="nav-tab px-3 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-bold text-sm md:text-base text-center leading-snug">
+        🛠️ 第2章<br><span class="text-xs font-normal opacity-90">基本の道具(4〜7)</span>
+      </button>
+      <button type="button" onclick="switchTab('ch3')" id="tab-ch3"
+        class="nav-tab px-3 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-bold text-sm md:text-base text-center leading-snug">
+        🛡️ 第3章<br><span class="text-xs font-normal opacity-90">通り道と安全(8〜10)</span>
+      </button>
+      <button type="button" onclick="switchTab('ch4')" id="tab-ch4"
+        class="nav-tab px-3 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-bold text-sm md:text-base text-center leading-snug">
+        🎓 第4章<br><span class="text-xs font-normal opacity-90">総仕上げ演習</span>
+      </button>
+      <button type="button" onclick="switchTab('cheatsheet')" id="tab-cheatsheet"
+        class="nav-tab px-3 py-3 rounded-xl border-2 border-slate-300 bg-white text-slate-800 font-bold text-sm md:text-base text-center leading-snug">
+        🖨️ 早見表<br><span class="text-xs font-normal opacity-90">印刷して使える</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== メインコンテンツ ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 md:py-8">
+
+    <!-- ============================================================
+         タブ1：全体マップ（はじめに）
+    ============================================================ -->
+    <section id="panel-map" class="tab-panel space-y-8">
+      <!-- 導入カード -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 border-2 border-navy/20 shadow-sm">
+        <div class="inline-block bg-warmorange-light text-warmorange font-bold px-3 py-1 rounded-full text-sm mb-3 border border-warmorange/30">
+          まずは全体像をつかみましょう
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-navy mb-4">
+          パソコン画面は「現実の作業机」と同じです
+        </h2>
+        <p class="text-base md:text-lg text-slate-700 mb-6">
+          生成AI（GeminiやChatGPTなど）もCanvaも、難しい専門知識は必要ありません。
+          どちらもインターネットの上で動く便利な道具です。まずは<strong>「机を整える」「道具を使う」「作品を安全にしまう」</strong>という3つの領域・10個の基本スキルを身につければ、他のあらゆるパソコン操作にも応用が効きます。
+        </p>
+
+        <!-- 3領域の図解カード -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-navy-light rounded-2xl p-5 border-2 border-navy/20">
+            <div class="text-3xl mb-2">🖥️</div>
+            <h3 class="text-lg font-black text-navy mb-1">第1章：作業の舞台（1〜3）</h3>
+            <p class="text-sm text-slate-700">
+              <strong>「机の広げ方」</strong>を学びます。自分専用のロッカー（アカウント）を開け、ノート（タブ）を並べて見やすく整えます。
+            </p>
+          </div>
+          <div class="bg-warmorange-light rounded-2xl p-5 border-2 border-warmorange/20">
+            <div class="text-3xl mb-2">🛠️</div>
+            <h3 class="text-lg font-black text-warmorange mb-1">第2章：基本の道具（4〜7）</h3>
+            <p class="text-sm text-slate-700">
+              <strong>「ハサミとのり・消しゴム」</strong>を学びます。コピペや「元に戻す」、マウス操作など、全ソフト共通の合図を覚えます。
+            </p>
+          </div>
+          <div class="bg-forest-light rounded-2xl p-5 border-2 border-forest/20">
+            <div class="text-3xl mb-2">🛡️</div>
+            <h3 class="text-lg font-black text-forest mb-1">第3章：通り道と安全（8〜10）</h3>
+            <p class="text-sm text-slate-700">
+              <strong>「作品のしまい方と防犯」</strong>を学びます。ネット（雲）とPCの行き来や、印刷用データの選び方、安全の鉄則を押さえます。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10項目インタラクティブ一覧表 -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 border-2 border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 class="text-xl md:text-2xl font-black text-navy">
+            📚 10の基礎スキル一覧（クリックすると該当箇所へ移動します）
+          </h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="p-3 rounded-tl-xl text-center w-16">No.</th>
+                <th class="p-3">習得するPCスキル</th>
+                <th class="p-3 hidden sm:table-cell">主な活用場面</th>
+                <th class="p-3 rounded-tr-xl text-center w-28">状態</th>
+              </tr>
+            </thead>
+            <tbody id="map-table-body" class="divide-y divide-slate-200">
+              <!-- JSで自動生成 -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button type="button" onclick="switchTab('ch1')"
+            class="px-8 py-4 bg-warmorange-bright hover:bg-warmorange text-white font-black text-lg rounded-2xl shadow-md transition">
+            第1章から学習を始める →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         タブ2：第1章 作業の舞台（スキル1〜3）
+    ============================================================ -->
+    <section id="panel-ch1" class="tab-panel hidden space-y-8">
+      <div class="bg-navy text-white rounded-2xl p-6 shadow-sm">
+        <span class="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第1章（スキル 1〜3）</span>
+        <h2 class="text-2xl md:text-3xl font-black mt-2">クラウド時代の「作業の舞台」を整える</h2>
+        <p class="mt-2 text-navy-light">
+          生成AIもCanvaもインターネット（ブラウザ）の上で動かします。まずは作業しやすい机の広げ方を覚えましょう。
+        </p>
+      </div>
+
+      <!-- スキルカード 1〜3 コンテナ -->
+      <div id="skills-ch1" class="space-y-6"></div>
+
+      <!-- ★ 第1章 インタラクティブ体験道場 -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 border-4 border-navy/30 shadow-md space-y-8">
+        <div class="border-b-2 border-slate-200 pb-3">
+          <span class="inline-block bg-navy text-white text-xs font-bold px-3 py-1 rounded-full mb-1">★ 第1章 インタラクティブ体験</span>
+          <h3 class="text-xl md:text-2xl font-black text-navy">実際に触って試してみよう！</h3>
+        </div>
+
+        <!-- 体験1：タブ切替ミニ模擬体験 -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200">
+          <h4 class="text-lg font-black text-navy mb-2">① タブ切替ミニ模擬体験</h4>
+          <p class="text-sm text-slate-700 mb-4">
+            ブラウザの上部にある「タブ（見出し）」をクリックして、生成AIとCanvaを行き来する練習です。下の2つのタブをクリックしてみてください。
+          </p>
+          <!-- 模擬ブラウザ枠 -->
+          <div class="rounded-xl overflow-hidden border-2 border-slate-400 bg-white shadow-sm">
+            <!-- 模擬タブバー -->
+            <div class="bg-slate-200 px-3 pt-2 flex items-end gap-1 border-b border-slate-300">
+              <button type="button" onclick="switchMockTab('ai')" id="mock-tab-ai"
+                class="px-4 py-2 rounded-t-lg font-bold text-sm bg-white text-navy border-t-2 border-x-2 border-slate-300 -mb-px">
+                🤖 生成AI（Gemini）
+              </button>
+              <button type="button" onclick="switchMockTab('canva')" id="mock-tab-canva"
+                class="px-4 py-2 rounded-t-lg font-bold text-sm bg-slate-300 text-slate-600 hover:bg-slate-100">
+                🎨 Canva（チラシ作成）
+              </button>
+              <span class="ml-auto text-xs text-slate-500 pb-2 hidden sm:inline">← タブをクリックして切替！</span>
+            </div>
+            <!-- 模擬画面中身 -->
+            <div id="mock-content-ai" class="p-5 bg-white">
+              <div class="flex items-center gap-2 text-navy font-bold mb-2">
+                <span class="text-2xl">🤖</span> 生成AIの画面を開いています
+              </div>
+              <div class="bg-navy-light p-4 rounded-xl text-sm text-slate-800 border border-navy/20">
+                <strong>AIの回答例：</strong><br>
+                「春の陽気が心地よい季節になりました。今度の日曜日、公民館でお茶会を開きます。ぜひお気軽にご参加ください。」
+              </div>
+              <p class="text-xs text-forest font-bold mt-3">
+                ✅ ここで作った文章をコピーして、右の「Canva」タブへ切り替えて貼り付けます！
+              </p>
+            </div>
+            <div id="mock-content-canva" class="p-5 bg-white hidden">
+              <div class="flex items-center gap-2 text-warmorange font-bold mb-2">
+                <span class="text-2xl">🎨</span> Canvaの編集画面を開いています
+              </div>
+              <div class="bg-warmorange-light p-4 rounded-xl text-sm text-slate-800 border-2 border-dashed border-warmorange/40 text-center">
+                <div class="text-lg font-black text-warmorange mb-1">🌸 春のお茶会のお知らせ 🌸</div>
+                <p>ここに生成AIで作った文章を貼り付けます。</p>
+              </div>
+              <p class="text-xs text-forest font-bold mt-3">
+                ✅ 「×」で閉じずにタブを切り替えるだけで、いつでも元のAI画面へ戻れます！
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 体験2：画面ズーム疑似体験 -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200">
+          <h4 class="text-lg font-black text-navy mb-2">② 画面の拡大・縮小 疑似体験</h4>
+          <p class="text-sm text-slate-700 mb-3">
+            Canvaの文字が小さく見えたら、ブラウザを拡大できます（実際は <kbd>Ctrl</kbd>＋<kbd>＋</kbd>）。下のボタンで見え方の変化を体験してみましょう。
+          </p>
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button type="button" onclick="changeZoom(-20)" class="px-4 py-2 bg-white border-2 border-navy text-navy font-bold rounded-xl hover:bg-navy-light">
+              🔍 縮小（－）
+            </button>
+            <button type="button" onclick="resetZoom()" class="px-4 py-2 bg-slate-200 text-slate-800 font-bold rounded-xl hover:bg-slate-300">
+              元の大きさ（100%）
+            </button>
+            <button type="button" onclick="changeZoom(20)" class="px-4 py-2 bg-navy text-white font-bold rounded-xl hover:bg-navy-dark">
+              🔍 拡大（＋）
+            </button>
+            <span id="zoom-label" class="ml-2 font-black text-warmorange text-base">現在：100%</span>
+          </div>
+          <div class="bg-white border-2 border-slate-300 rounded-xl p-5 overflow-x-auto">
+            <div id="zoom-preview" class="transition-all duration-200" style="font-size: 100%;">
+              <p class="font-bold text-navy">【見本テキスト】町内会・春のお散歩会</p>
+              <p class="text-slate-700">日時：4月12日（日）午前10時 集合 ／ 場所：中央公園の噴水前</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 次の章へボタン -->
+      <div class="flex justify-between items-center pt-2">
+        <button type="button" onclick="switchTab('map')" class="px-5 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-700 hover:bg-slate-100">
+          ← 全体マップへ
+        </button>
+        <button type="button" onclick="switchTab('ch2')" class="px-6 py-3 bg-warmorange-bright hover:bg-warmorange text-white rounded-xl font-black shadow">
+          第2章：基本の道具へ進む →
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         タブ3：第2章 基本の道具（スキル4〜7）
+    ============================================================ -->
+    <section id="panel-ch2" class="tab-panel hidden space-y-8">
+      <div class="bg-warmorange text-white rounded-2xl p-6 shadow-sm">
+        <span class="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第2章（スキル 4〜7）</span>
+        <h2 class="text-2xl md:text-3xl font-black mt-2">AIとCanvaをつなぐ「基本の道具」</h2>
+        <p class="mt-2 text-warmorange-light">
+          パソコン操作には、ソフトが違っても共通して使える「世界共通のルール」があります。ここで手を動かして覚えましょう。
+        </p>
+      </div>
+
+      <!-- スキルカード 4〜7 コンテナ -->
+      <div id="skills-ch2" class="space-y-6"></div>
+
+      <!-- ★ 第2章 インタラクティブ体験道場（3つのミニ道場） -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 border-4 border-warmorange/30 shadow-md space-y-8">
+        <div class="border-b-2 border-slate-200 pb-3">
+          <span class="inline-block bg-warmorange text-white text-xs font-bold px-3 py-1 rounded-full mb-1">★ 第2章 インタラクティブ練習道場</span>
+          <h3 class="text-xl md:text-2xl font-black text-navy">失敗しても大丈夫！3つの操作を練習しよう</h3>
+        </div>
+
+        <!-- 道場①：コピペ＆元に戻す練習ボックス -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200 space-y-4">
+          <h4 class="text-lg font-black text-navy">① コピペ＆「元に戻す（Ctrl+Z）」練習ボックス</h4>
+          <p class="text-sm text-slate-700">
+            下の【見本の文章】をマウスでなぞって <kbd>Ctrl</kbd>＋<kbd>C</kbd> でコピーし、下の入力欄に <kbd>Ctrl</kbd>＋<kbd>V</kbd> で貼り付けてみましょう。わざと消してから「元に戻す」も試せます。
+          </p>
+
+          <div class="bg-white p-4 rounded-xl border-2 border-navy/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-navy mb-1">【見本の文章】</div>
+              <p id="sample-copy-text" class="font-bold text-slate-800 select-all">
+                今度の日曜日、公園のカフェでお茶をしませんか？お返事お待ちしています。
+              </p>
+            </div>
+            <button type="button" onclick="copySampleText()"
+              class="shrink-0 px-4 py-2 bg-navy text-white text-sm font-bold rounded-xl hover:bg-navy-dark">
+              📋 ボタンでコピーする
+            </button>
+          </div>
+
+          <div>
+            <label for="practice-textarea" class="block text-sm font-bold text-slate-700 mb-1">
+              ここに貼り付け（Ctrl+V）てみましょう：
+            </label>
+            <textarea id="practice-textarea" rows="3"
+              class="w-full p-3 rounded-xl border-2 border-slate-300 focus:border-navy focus:outline-none bg-white text-slate-800"
+              placeholder="ここをクリックして、Ctrlキーを押しながらVキーを押してください..."></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="clearPracticeText()"
+              class="px-4 py-2 bg-red-100 text-red-800 border border-red-300 font-bold rounded-xl hover:bg-red-200 text-sm">
+              🗑️ わざと全部消してみる
+            </button>
+            <button type="button" onclick="undoPracticeText()"
+              class="px-4 py-2 bg-forest text-white font-bold rounded-xl hover:opacity-90 text-sm">
+              ↩️ 元に戻す（Ctrl+Zと同じ）
+            </button>
+          </div>
+        </div>
+
+        <!-- 道場②：Enter vs Shift+Enter 体験チャット -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200 space-y-4">
+          <h4 class="text-lg font-black text-navy">②「Enter（送信）」vs「Shift+Enter（改行）」体験チャット</h4>
+          <p class="text-sm text-slate-700">
+            生成AIの入力欄と同じ仕組みです。<kbd>Enter</kbd> だけを押すと即座に送信され、<kbd>Shift</kbd> を押しながら <kbd>Enter</kbd> を押すと<strong>送信されずに改行</strong>できます。試してみましょう！
+          </p>
+
+          <!-- チャットログ -->
+          <div id="mock-chat-log" class="bg-white border-2 border-slate-300 rounded-xl p-4 h-44 overflow-y-auto space-y-3">
+            <div class="flex items-start gap-2">
+              <span class="text-xl">🤖</span>
+              <div class="bg-navy-light text-slate-800 px-3 py-2 rounded-xl text-sm">
+                こんにちは！下の欄に文字を入れて、<strong>Shift+Enterで改行</strong>してから<strong>Enterで送信</strong>してみてくださいね。
+              </div>
+            </div>
+          </div>
+
+          <!-- チャット入力 -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <textarea id="mock-chat-input" rows="2"
+              class="flex-1 p-3 rounded-xl border-2 border-slate-300 focus:border-navy focus:outline-none bg-white text-slate-800"
+              placeholder="文字を入力（Shift+Enterで改行 ／ Enterで送信）"></textarea>
+            <button type="button" onclick="sendMockChat()"
+              class="px-5 py-3 bg-navy text-white font-bold rounded-xl hover:bg-navy-dark shrink-0">
+              送信する
+            </button>
+          </div>
+          <p id="chat-hint" class="text-xs font-bold text-forest min-h-[1.25rem]"></p>
+        </div>
+
+        <!-- 道場③：ドラッグ＆ドロップ配置練習 -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200 space-y-4">
+          <h4 class="text-lg font-black text-navy">③ ドラッグ＆ドロップ配置練習（Canvaの素材配置）</h4>
+          <p class="text-sm text-slate-700">
+            左のイラストカードを<strong>マウスでつかんだまま（左ボタンを押しっぱなし）</strong>、右の点線枠の中へ運んで指を離してください。
+            <span class="text-xs text-slate-500">（※タブレットやマウスが難しい場合は、カードをクリックして移動することもできます）</span>
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+            <!-- 素材置き場 -->
+            <div class="bg-white p-4 rounded-xl border-2 border-slate-300">
+              <div class="text-xs font-bold text-slate-500 mb-3">【素材一覧】つかんで右へ運ぶ</div>
+              <div id="drag-source" class="flex flex-wrap gap-3">
+                <div draggable="true" data-item="flower" onclick="clickMoveItem(this)"
+                  class="draggable-item px-4 py-3 bg-pink-50 border-2 border-pink-300 rounded-xl font-bold text-slate-800 shadow-sm flex items-center gap-2">
+                  <span class="text-2xl">🌸</span> 桜のイラスト
+                </div>
+                <div draggable="true" data-item="tea" onclick="clickMoveItem(this)"
+                  class="draggable-item px-4 py-3 bg-green-50 border-2 border-green-300 rounded-xl font-bold text-slate-800 shadow-sm flex items-center gap-2">
+                  <span class="text-2xl">🍵</span> お茶のイラスト
+                </div>
+                <div draggable="true" data-item="cake" onclick="clickMoveItem(this)"
+                  class="draggable-item px-4 py-3 bg-amber-50 border-2 border-amber-300 rounded-xl font-bold text-slate-800 shadow-sm flex items-center gap-2">
+                  <span class="text-2xl">🍰</span> ケーキのイラスト
+                </div>
+              </div>
+            </div>
+
+            <!-- ドロップ先（チラシ枠） -->
+            <div id="drop-zone"
+              class="drop-zone bg-white p-4 rounded-xl border-4 border-dashed border-navy/40 min-h-[140px] flex flex-col justify-between">
+              <div class="text-xs font-bold text-navy mb-2">【チラシの枠】ここにイラストを置く</div>
+              <div id="dropped-items" class="flex flex-wrap gap-2 flex-1 items-center justify-center text-slate-400 text-sm">
+                ここにドラッグ＆ドロップ！
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <p id="drag-status" class="text-sm font-bold text-forest"></p>
+            <button type="button" onclick="resetDragDemo()" class="text-xs px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-lg font-bold text-slate-700">
+              やり直す
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 前後ナビ -->
+      <div class="flex justify-between items-center pt-2">
+        <button type="button" onclick="switchTab('ch1')" class="px-5 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-700 hover:bg-slate-100">
+          ← 第1章へ戻る
+        </button>
+        <button type="button" onclick="switchTab('ch3')" class="px-6 py-3 bg-warmorange-bright hover:bg-warmorange text-white rounded-xl font-black shadow">
+          第3章：通り道と安全へ進む →
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         タブ4：第3章 通り道と安全（スキル8〜10）
+    ============================================================ -->
+    <section id="panel-ch3" class="tab-panel hidden space-y-8">
+      <div class="bg-forest text-white rounded-2xl p-6 shadow-sm">
+        <span class="text-sm font-bold bg-white/20 px-3 py-1 rounded-full">第3章（スキル 8〜10）</span>
+        <h2 class="text-2xl md:text-3xl font-black mt-2">データの「通り道」と「安全」を守る</h2>
+        <p class="mt-2 text-forest-light">
+          作った作品を手元に保存する仕組みと、安心して使い続けるためのセキュリティの鉄則を学びます。
+        </p>
+      </div>
+
+      <!-- スキル8の補足図解：雲とPCの境界 -->
+      <div class="bg-white rounded-2xl p-6 border-2 border-forest/30 shadow-sm">
+        <h3 class="text-lg font-black text-navy mb-4 text-center">☁️ 図解：ダウンロードとアップロードの違い</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center text-center">
+          <div class="bg-navy-light p-4 rounded-2xl border-2 border-navy/20">
+            <div class="text-4xl mb-1">☁️</div>
+            <div class="font-black text-navy">インターネット（雲）</div>
+            <div class="text-xs text-slate-600 mt-1">生成AI・Canvaの場所</div>
+          </div>
+          <div class="flex flex-col gap-2 font-bold text-sm">
+            <div class="bg-forest-light text-forest p-2 rounded-xl border border-forest/30">
+              ⬇️ ダウンロード（下ろす）<br><span class="text-xs font-normal">雲からPCの「ダウンロード」フォルダへ保存</span>
+            </div>
+            <div class="bg-warmorange-light text-warmorange p-2 rounded-xl border border-warmorange/30">
+              ⬆️ アップロード（上げる）<br><span class="text-xs font-normal">PCからCanvaへ写真を取り込む</span>
+            </div>
+          </div>
+          <div class="bg-cream p-4 rounded-2xl border-2 border-slate-300">
+            <div class="text-4xl mb-1">💻</div>
+            <div class="font-black text-slate-800">自分のパソコン（手元）</div>
+            <div class="text-xs text-slate-600 mt-1">「ダウンロード」フォルダに保存される</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- スキルカード 8〜10 コンテナ -->
+      <div id="skills-ch3" class="space-y-6"></div>
+
+      <!-- ファイル形式比較表 -->
+      <div class="bg-white rounded-2xl p-6 border-2 border-slate-200 shadow-sm">
+        <h3 class="text-lg font-black text-navy mb-3">📦 ファイル形式（拡張子）の使い分け表</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm md:text-base">
+            <thead>
+              <tr class="bg-navy text-white">
+                <th class="p-3 rounded-tl-xl">形式</th>
+                <th class="p-3">特徴</th>
+                <th class="p-3 rounded-tr-xl">おすすめの用途</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-white">
+                <td class="p-3 font-black text-navy">PNG（ピング）</td>
+                <td class="p-3">画質が綺麗で文字がくっきり。背景透明もOK。</td>
+                <td class="p-3">LINEで家族に送る画像、SNS投稿</td>
+              </tr>
+              <tr class="bg-cream">
+                <td class="p-3 font-black text-navy">JPG（ジェイペグ）</td>
+                <td class="p-3">データ容量が軽く、写真の保存に向いている。</td>
+                <td class="p-3">写真中心のハガキ、容量制限のある登録</td>
+              </tr>
+              <tr class="bg-white">
+                <td class="p-3 font-black text-forest">PDF（ピーディーエフ）</td>
+                <td class="p-3">どの機械で見てもレイアウトが崩れない。</td>
+                <td class="p-3 font-bold text-forest">プリンターやコンビニでの印刷、チラシ配布</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ★ 第3章 インタラクティブ体験（2つのミニクイズ） -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 border-4 border-forest/30 shadow-md space-y-8">
+        <div class="border-b-2 border-slate-200 pb-3">
+          <span class="inline-block bg-forest text-white text-xs font-bold px-3 py-1 rounded-full mb-1">★ 第3章 インタラクティブ確認クイズ</span>
+          <h3 class="text-xl md:text-2xl font-black text-navy">2つのミニクイズで知識を定着させよう！</h3>
+        </div>
+
+        <!-- クイズ①：ファイル形式ミニクイズ -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200 space-y-5">
+          <h4 class="text-lg font-black text-navy">① どれを選ぶ？ファイル形式ミニクイズ（全3問）</h4>
+          <div id="quiz-format-container" class="space-y-4"></div>
+        </div>
+
+        <!-- クイズ②：安全チェッククイズ -->
+        <div class="bg-cream rounded-2xl p-5 border-2 border-slate-200 space-y-5">
+          <h4 class="text-lg font-black text-warmorange">② 危険を見抜け！安全チェッククイズ（全3問）</h4>
+          <div id="quiz-safety-container" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- 前後ナビ -->
+      <div class="flex justify-between items-center pt-2">
+        <button type="button" onclick="switchTab('ch2')" class="px-5 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-700 hover:bg-slate-100">
+          ← 第2章へ戻る
+        </button>
+        <button type="button" onclick="switchTab('ch4')" class="px-6 py-3 bg-warmorange-bright hover:bg-warmorange text-white rounded-xl font-black shadow">
+          第4章：総仕上げ演習へ進む →
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         タブ5：第4章 総仕上げ演習
+    ============================================================ -->
+    <section id="panel-ch4" class="tab-panel hidden space-y-8">
+      <div class="bg-navy text-white rounded-2xl p-6 shadow-sm">
+        <span class="text-sm font-bold bg-warmorange-bright px-3 py-1 rounded-full">第4章 実践ワーク</span>
+        <h2 class="text-2xl md:text-3xl font-black mt-2">総仕上げ：季節のお誘いカードを作ってPDF保存しよう</h2>
+        <p class="mt-2 text-navy-light">
+          これまで学んだ10個のスキルを1本の線でつなぎます。各ステップが終わったら、左の大きなチェックボックスを押してみましょう！
+        </p>
+      </div>
+
+      <!-- 5ステップチェックリスト -->
+      <div id="workshop-steps" class="space-y-4">
+        <!-- JSで生成 -->
+      </div>
+
+      <!-- 全ステップ完了お祝いバナー -->
+      <div id="workshop-celebration" class="hidden bg-forest-light border-4 border-forest rounded-2xl p-6 md:p-8 text-center space-y-3 shadow-md">
+        <div class="text-5xl">🎉🎓🌸</div>
+        <h3 class="text-2xl md:text-3xl font-black text-forest">
+          おめでとうございます！全5ステップ完了です！
+        </h3>
+        <p class="text-slate-700 text-base md:text-lg max-w-2xl mx-auto">
+          生成AIとCanvaを連携させて作品を作る流れをマスターしました。ここで身につけた10個のスキルは、これからのデジタル生活の心強い味方になります。
+        </p>
+        <div class="pt-2">
+          <button type="button" onclick="switchTab('cheatsheet')"
+            class="px-6 py-3 bg-navy text-white font-black rounded-xl hover:bg-navy-dark shadow">
+            🖨️ 印刷用の「早見表」を見る →
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-2">
+        <button type="button" onclick="switchTab('ch3')" class="px-5 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-700 hover:bg-slate-100">
+          ← 第3章へ戻る
+        </button>
+        <button type="button" onclick="switchTab('cheatsheet')" class="px-6 py-3 bg-navy text-white rounded-xl font-black shadow hover:bg-navy-dark">
+          🖨️ 早見表（印刷用）を見る →
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         タブ6：早見表（印刷用）
+    ============================================================ -->
+    <section id="panel-cheatsheet" class="tab-panel hidden space-y-6">
+      <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border-2 border-navy/20 shadow-sm">
+        <div>
+          <h2 class="text-xl md:text-2xl font-black text-navy">🖨️ パソコンの横に置ける「早見表」</h2>
+          <p class="text-sm text-slate-600">下のボタンを押すと、A4用紙に綺麗に収まる形で印刷できます。</p>
+        </div>
+        <button type="button" onclick="window.print()"
+          class="px-6 py-3 bg-warmorange-bright hover:bg-warmorange text-white font-black text-base rounded-xl shadow-md transition shrink-0">
+          🖨️ この早見表を印刷する
+        </button>
+      </div>
+
+      <!-- 印刷対象エリア -->
+      <div class="bg-white rounded-2xl p-6 md:p-8 border-2 border-slate-300 shadow-sm">
+        <div class="text-center border-b-2 border-navy pb-3 mb-5">
+          <h2 class="text-xl md:text-2xl font-black text-navy">
+            生成AI・Canva入門｜PC基礎スキル10 早見表
+          </h2>
+          <p class="text-xs text-slate-600 mt-1">迷ったらこの表を見ながら操作しましょう！</p>
+        </div>
+
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-navy text-white">
+              <th class="p-2.5 border border-navy w-10 text-center">No.</th>
+              <th class="p-2.5 border border-navy w-1/4">スキル名</th>
+              <th class="p-2.5 border border-navy">覚えておく操作・ショートカット・鉄則</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-300">
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-bold">1</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-navy">ログイン管理</td>
+              <td class="p-2.5 border border-slate-300">2回目以降は「新規登録」ではなく<strong>「ログイン」</strong>を選ぶ。「Googleで続行」が便利。</td>
+            </tr>
+            <tr class="bg-cream">
+              <td class="p-2.5 border border-slate-300 text-center font-bold">2</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-navy">タブ・お気に入り</td>
+              <td class="p-2.5 border border-slate-300">上の<strong>「＋」</strong>で新しいタブを開き、AIとCanvaを切り替え。<strong>「☆」</strong>でブックマーク登録。</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-bold">3</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-navy">拡大・縮小</td>
+              <td class="p-2.5 border border-slate-300">拡大：<kbd>Ctrl</kbd>＋<kbd>＋</kbd> ／ 縮小：<kbd>Ctrl</kbd>＋<kbd>－</kbd> ／ 元に戻す：<kbd>Ctrl</kbd>＋<kbd>0</kbd></td>
+            </tr>
+            <tr class="bg-cream">
+              <td class="p-2.5 border border-slate-300 text-center font-bold">4</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-warmorange">コピー＆貼り付け</td>
+              <td class="p-2.5 border border-slate-300">コピー：<kbd>Ctrl</kbd>＋<kbd>C</kbd> ／ 貼り付け：<kbd>Ctrl</kbd>＋<kbd>V</kbd>（Ctrlを押したままポンと押す）</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-bold">5</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-warmorange">元に戻す</td>
+              <td class="p-2.5 border border-slate-300">ミスしたらすぐ <kbd>Ctrl</kbd>＋<kbd>Z</kbd>！何度でも直前の状態へ戻せます。</td>
+            </tr>
+            <tr class="bg-cream">
+              <td class="p-2.5 border border-slate-300 text-center font-bold">6</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-warmorange">改行と音声入力</td>
+              <td class="p-2.5 border border-slate-300">AIで送信せず改行：<kbd>Shift</kbd>＋<kbd>Enter</kbd> ／ 音声入力：<kbd>Win</kbd>＋<kbd>H</kbd></td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-bold">7</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-warmorange">マウス操作</td>
+              <td class="p-2.5 border border-slate-300"><strong>ドラッグ＆ドロップ</strong>（左押しっぱなしで運ぶ）／ <strong>右クリック</strong>（メニューを開く）</td>
+            </tr>
+            <tr class="bg-cream">
+              <td class="p-2.5 border border-slate-300 text-center font-bold">8</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-forest">保存と読込</td>
+              <td class="p-2.5 border border-slate-300">保存（ダウンロード）したファイルは、PC内の<strong>「ダウンロード」フォルダ</strong>に入ります。</td>
+            </tr>
+            <tr>
+              <td class="p-2.5 border border-slate-300 text-center font-bold">9</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-forest">ファイル形式</td>
+              <td class="p-2.5 border border-slate-300">LINE・画像共有は<strong>「PNG / JPG」</strong> ／ プリンター印刷は<strong>「PDF（印刷）」</strong></td>
+            </tr>
+            <tr class="bg-cream">
+              <td class="p-2.5 border border-slate-300 text-center font-bold">10</td>
+              <td class="p-2.5 border border-slate-300 font-bold text-forest">安全の3鉄則</td>
+              <td class="p-2.5 border border-slate-300">①個人情報をAIに入れない ②Canvaの<strong>王冠マーク（有料）</strong>に注意 ③AIの情報は事実確認</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== フッター ==================== -->
+  <footer class="no-print bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500 mt-10">
+    <p>シニアのための生成AI・Canva入門｜PC基礎スキル10講座</p>
+  </footer>
+
+  <!-- ==================== トースト通知 ==================== -->
+  <div id="toast" class="no-print fixed bottom-6 right-6 z-50 bg-navy text-white px-5 py-3 rounded-xl shadow-lg font-bold text-sm opacity-0 pointer-events-none translate-y-3">
+    メッセージ
+  </div>
+
+  <!-- ==================== 進捗リセット確認モーダル ==================== -->
+  <div id="reset-modal" class="no-print fixed inset-0 z-50 bg-black/50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 border-2 border-slate-200">
+      <h3 class="text-xl font-black text-navy">学習の進捗をリセットしますか？</h3>
+      <p class="text-slate-700 text-sm">
+        これまでチェックした「習得した！」の記録と、第4章の演習チェックがすべて最初（0件）に戻ります。
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl">
+          キャンセル
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl">
+          リセットする
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript ==================== -->
+  <script>
+    /* ============================================================
+       1. 講座データ（10スキル・クイズ・演習ステップ）
+    ============================================================ */
+    const SKILLS_DATA = [
+      // 第1章
+      {
+        id: 1, chapter: 'ch1', category: '作業の舞台',
+        title: 'アカウント管理とログイン',
+        scene: '生成AI・Canvaへの安全なアクセス',
+        mechanism: 'インターネット上の「自分専用ロッカー」を開けるための鍵がID（メールアドレス）とパスワードです。ログインすることで、過去の作品や会話の続きをいつでも呼び出せます。',
+        steps: [
+          'サービスの画面で「ログイン」をクリックする。',
+          '「Googleで続行」ボタンがある場合は、Googleアカウントで統一すると管理が楽になります。',
+          'スマホに確認番号が届いたら（2段階認証）、その数字をPC画面に入力する。'
+        ],
+        pitfall: '「新規登録」と「ログイン（2回目以降）」を押し間違えがちです。一度登録したら、2回目以降は必ず「ログイン」を選びましょう。',
+        application: 'ネットショッピング、病院の予約サイト、マイナポータルなど、あらゆるWebサービスで同じ仕組みが使われています。'
+      },
+      {
+        id: 2, chapter: 'ch1', category: '作業の舞台',
+        title: 'タブ操作とブックマーク（お気に入り）',
+        scene: '2つのツールを切り替えながら作業',
+        mechanism: 'ブラウザの「タブ」は机の上に並べる複数のノート、「ブックマーク」はよく使うノートに貼る付箋（ふせん）のようなものです。',
+        steps: [
+          '画面上部の「＋」ボタンを押して新しいタブを開く。',
+          '左のタブで生成AI、右のタブでCanvaを開き、上の見出しをクリックして行き来する。',
+          'アドレスバー右端の「☆（星マーク）」を押し、「ブックマークバー」に保存する。'
+        ],
+        pitfall: '毎回右上の「×」でブラウザ全体を閉じてしまい、検索からやり直すと時間がかかります。作業中はタブを切り替える癖をつけましょう。',
+        application: '調べ物をしながらメールを書く、地図を見ながら旅行計画を立てるなど、すべてのPC作業の効率が上がります。'
+      },
+      {
+        id: 3, chapter: 'ch1', category: '作業の舞台',
+        title: '画面の拡大縮小・2画面表示',
+        scene: '細かい文字の視認性向上・見比べ作業',
+        mechanism: '画面の文字の大きさや窓の配置は、自分の目に合わせて自由に変更できます。目を細めて無理に見る必要はありません。',
+        steps: [
+          '拡大：Ctrlキーを押しながら「＋（れ）」キーを押す。',
+          '縮小：Ctrlキーを押しながら「－（ほ）」キーを押す（元の100%に戻すには Ctrl＋0）。',
+          '2画面表示：画面右上の「□（縮小）」を押し、ウィンドウを左右に並べる（Windowsキー＋左右矢印でも可能）。'
+        ],
+        pitfall: '拡大しすぎると「保存ボタン」などが画面の外に隠れることがあります。ボタンが見当たらない時は一度縮小して全体を確認しましょう。',
+        application: 'WordやPDFの資料を左に置き、右でメールや入力フォームを記入する作業にそのまま使えます。'
+      },
+      // 第2章
+      {
+        id: 4, chapter: 'ch2', category: '基本の道具',
+        title: 'コピー＆ペースト（Ctrl+C / Ctrl+V）',
+        scene: 'AIの文章をCanvaへ素早く転記',
+        mechanism: 'コピーした文字は、PC内の見えないメモ帳（クリップボード）に一時保存され、好きな場所へ何度でも貼り付けられます。',
+        steps: [
+          '必要な文字をマウスでなぞって青く選択する。',
+          'コピー：Ctrlキーを押したまま「C」キーをポンと押す（CopyのC）。',
+          '貼り付けたい場所をクリックしてカーソルを置く。',
+          '貼り付け：Ctrlキーを押したまま「V」キーをポンと押す（Cの隣と覚える）。'
+        ],
+        pitfall: 'Ctrlキーを離してから「C」を押してしまうと失敗します。「Ctrlを押したまま、Cをポン」がコツです。',
+        application: 'Word、Excel、メール、LINEなど、パソコン上のほぼすべての文字・画像移動に共通して使えます。'
+      },
+      {
+        id: 5, chapter: 'ch2', category: '基本の道具',
+        title: '「元に戻す」操作（Ctrl+Z）',
+        scene: 'ミスへの恐怖心をなくし試行錯誤する',
+        mechanism: '直前の操作をなかったことにする「タイムマシン機能」です。失敗を恐れずにどんどん試すための最強の安全装置です。',
+        steps: [
+          '間違えて文字を消したり、画像を動かしてしまったら、慌てず Ctrlキーを押しながら「Z」を押す。',
+          '2回押せば2つ前、3回押せば3つ前の状態に戻ります。'
+        ],
+        pitfall: 'やり直そうとして別の場所を何度もクリックすると履歴が複雑になります。ミスに気づいた瞬間にすぐ Ctrl+Z を押しましょう。',
+        application: 'Canva、Word、Excel、メール作成画面、ファイル名の変更ミスなど、PC全体の操作を救ってくれます。'
+      },
+      {
+        id: 6, chapter: 'ch2', category: '基本の道具',
+        title: '改行の使い分け（Shift+Enter）と音声入力',
+        scene: 'AIへの指示文作成とタイピング負担軽減',
+        mechanism: 'チャット型の生成AIでは「Enter＝送信」「Shift＋Enter＝改行」という役割分担になっています。また、声で文字を入力することもできます。',
+        steps: [
+          '文章の途中で改行したい時：Shiftキーを押しながら Enterキーを押す。',
+          '音声入力を使う時：入力欄をクリックし、Windowsキーを押しながら「H」キーを押して普通に話す。'
+        ],
+        pitfall: '漢字変換を確定する「Enter」を勢い余って2回押すと、文章の途中でAIに送信されてしまいます。確定は1回ずつ丁寧に押しましょう。',
+        application: 'LINEやSNSのPC版でも「Shift+Enter」の改行ルールは共通です。音声入力は長文メールや日記の下書きにも便利です。'
+      },
+      {
+        id: 7, chapter: 'ch2', category: '基本の道具',
+        title: 'マウス操作（ドラッグ＆ドロップ、右クリック）',
+        scene: 'Canvaでの画像配置・サイズ調整',
+        mechanism: '「左クリック＝決定」「右クリック＝その場でできるメニューを開く」「ドラッグ＝つかんで運ぶ」という3つの役割があります。',
+        steps: [
+          'ドラッグ＆ドロップ：動かしたいイラストの上で左ボタンを押したままマウスを動かし、目的の場所で指を離す。',
+          '右クリック：編集したい画像の上で右ボタンを1回押し、「コピー」「削除」「最前面へ移動」などのメニューを選ぶ。'
+        ],
+        pitfall: 'ドラッグ中に指の力が抜けると途中で画像が落ちてしまいます。手首を机に軽く固定して動かすと安定します。',
+        application: 'デスクトップ上のファイル整理、フォルダへの移動、PowerPointでの図形配置など直感的な操作全般に応用できます。'
+      },
+      // 第3章
+      {
+        id: 8, chapter: 'ch3', category: '通り道と安全',
+        title: 'ダウンロードとアップロード（保存先の把握）',
+        scene: '生成画像の保存とCanvaへの取り込み',
+        mechanism: 'ネット上（雲）から手元のPCへ保存するのが「ダウンロード」、手元のPCからネット上（雲）へ送るのが「アップロード」です。',
+        steps: [
+          '生成AIやCanvaから画像をダウンロードすると、初期設定ではPC内の「ダウンロード」フォルダに自動で入ります。',
+          'Canvaへ画像を取り込む時は、「アップロード」ボタンを押し、左メニューの「ダウンロード」フォルダからファイルを選びます。'
+        ],
+        pitfall: '保存した画像を見失う原因の多くは「保存先を見ていないこと」です。まずは「探す時は『ダウンロード』フォルダを見る」と決めておきましょう。',
+        application: '自治体の申請書PDFを取り込む、写真を印刷サイトに送る、メールにファイルを添付する操作とまったく同じ仕組みです。'
+      },
+      {
+        id: 9, chapter: 'ch3', category: '通り道と安全',
+        title: 'ファイル形式（PNG / JPG / PDF）の理解',
+        scene: '印刷・LINE共有など目的に合わせた書き出し',
+        mechanism: 'ファイル名の末尾につく英字（.png、.pdfなど）は、「そのデータがどんな梱包をされているか」を示すラベルです。用途に合わせて選びます。',
+        steps: [
+          'Canva右上の「共有」→「ダウンロード」を押す。',
+          'LINEやメールで画像として送りたい時は「PNG」または「JPG」を選ぶ。',
+          'プリンターやコンビニで綺麗に印刷したい時は「PDF（印刷）」を選ぶ。'
+        ],
+        pitfall: '印刷したいのに画像（JPGなど）で保存すると、文字が少しぼやけたりサイズ調整が難しくなることがあります。印刷はPDFが確実です。',
+        application: '受け取った資料が開けない時や、印刷でレイアウトがずれる時の原因特定に役立ちます。'
+      },
+      {
+        id: 10, chapter: 'ch3', category: '通り道と安全',
+        title: '個人情報保護と課金・詐欺へのリテラシー',
+        scene: '情報漏洩や意図しない有料契約の防止',
+        mechanism: '無料AIは入力された文章を学習に使うことがあります。また、無料ツール内にも有料機能への誘導が混在しているため、見分ける目が大切です。',
+        steps: [
+          '鉄則①：AIに「本名・住所・電話番号・口座番号」は絶対に入力しない（「Aさん」「〇〇町」と仮名にする）。',
+          '鉄則②：Canvaで「王冠（Pro）マーク」がついた素材は有料。無料素材だけを選ぶ癖をつける。',
+          '鉄則③：AIはもっともらしい嘘をつくことがあるため、日時・料金・医療情報などは必ず公式サイトで確認する。'
+        ],
+        pitfall: '無料体験のボタンを押す際、よく読まずに進むとクレジットカード登録画面になることがあります。お金が関わる画面では一呼吸おきましょう。',
+        application: '偽のウイルス警告画面やフィッシング詐欺を見抜く「一呼吸おいて確認する習慣」につながります。'
+      }
+    ];
+
+    const QUIZ_FORMAT = [
+      {
+        q: 'Q1. 町内会の「春のお花見チラシ」をCanvaで作りました。家のプリンターやコンビニで綺麗に印刷したい時、どの形式を選びますか？',
+        options: ['PNG（ピング）', 'JPG（ジェイペグ）', 'PDF（印刷）'],
+        answer: 2,
+        explanation: '正解は「PDF（印刷）」です！レイアウトが崩れず、文字もくっきり綺麗に印刷できます。'
+      },
+      {
+        q: 'Q2. 孫の誕生日お祝いカードをCanvaで作りました。LINEのトーク画面で画像として送りたい時、どれを選びますか？',
+        options: ['PNG（ピング）', 'PDF（印刷）', 'Word文書'],
+        answer: 0,
+        explanation: '正解は「PNG（ピング）」です！文字がくっきり見えて、LINEやメールですぐに開ける画像形式です。'
+      },
+      {
+        q: 'Q3. 旅行で撮った写真がたくさん入った思い出アルバム画像を、データ容量を軽くして保存したい時はどれが向いていますか？',
+        options: ['PDF（印刷）', 'JPG（ジェイペグ）', '音声ファイル'],
+        answer: 1,
+        explanation: '正解は「JPG（ジェイペグ）」です！写真の保存に向いており、ファイルサイズを軽く抑えられます。'
+      }
+    ];
+
+    const QUIZ_SAFETY = [
+      {
+        q: 'Q1. 生成AIにお礼の手紙を書いてもらう時、入力しても安全な文章はどれですか？',
+        options: [
+          '「千葉県船橋市の山田太郎（090-1234-5678）です。お礼状を書いて」',
+          '「友人Aさんへのお礼状を書いて。名前や住所はあとで自分で入れます」',
+          '「会員名簿の全員分の住所と電話番号を整理して」'
+        ],
+        answer: 1,
+        explanation: '正解です！本名・住所・電話番号などの個人情報は入れず、「友人Aさん」のように仮名にして、あとから自分で書き換えるのが安全です。'
+      },
+      {
+        q: 'Q2. Canvaで可愛いイラストを見つけましたが、右下に「王冠マーク（Pro）」がついています。無料で使いたい場合はどうすべきですか？',
+        options: [
+          'そのまま使って、ダウンロード時にカード番号を入れる',
+          '王冠マークがついていない別の無料イラストを選ぶ',
+          '画面の写真を撮って無理やり使う'
+        ],
+        answer: 1,
+        explanation: '正解です！王冠マークは有料プラン（Pro）専用です。無料のまま使いたい時は、王冠マークのない素材を選びましょう。'
+      },
+      {
+        q: 'Q3. 生成AIに「今月の自治体のゴミ収集日」や「薬の飲み合わせ」を質問しました。回答をどう扱うべきですか？',
+        options: [
+          'AIは最新なので100%信じてそのまま行動する',
+          '参考程度にとどめ、必ず自治体の公式ページや医師・薬剤師に確認する',
+          'すぐにSNSでみんなに拡散する'
+        ],
+        answer: 1,
+        explanation: '正解です！AIはもっともらしい間違い（ハルシネーション）をすることがあるため、大切な情報は必ず公式情報で確認しましょう。'
+      }
+    ];
+
+    const WORKSHOP_STEPS = [
+      {
+        step: 1,
+        skills: ['スキル1', 'スキル2', 'スキル3'],
+        title: '準備：AIとCanvaを並べて開く',
+        desc: 'ブラウザでGoogleログインし、左タブに生成AI、右タブにCanvaを開きます。文字が小さければ Ctrl＋＋ で見やすい大きさに拡大しましょう。'
+      },
+      {
+        step: 2,
+        skills: ['スキル6', 'スキル10'],
+        title: '文章作成：AIにお誘い文を作ってもらう',
+        desc: '生成AIに「親しい友人へのお茶会のお誘い文を100文字で作って」と入力（音声入力 Win+H や Shift+Enter改行も活用）。本名や住所は入れません。'
+      },
+      {
+        step: 3,
+        skills: ['スキル8'],
+        title: '画像保存：季節のイラストをPCへ保存する',
+        desc: '生成AIで季節のイラストを作成し、PCの「ダウンロード」フォルダに保存します。'
+      },
+      {
+        step: 4,
+        skills: ['スキル4', 'スキル5', 'スキル7', 'スキル8'],
+        title: 'Canvaで編集：文章を貼り付け、イラストを配置する',
+        desc: 'Canvaでテンプレートを選び、AIの文章を Ctrl+C / Ctrl+V で貼り付け。保存したイラストをアップロードし、ドラッグ＆ドロップで配置します（失敗したら Ctrl+Z）。'
+      },
+      {
+        step: 5,
+        skills: ['スキル9', 'スキル10'],
+        title: '書き出し：無料素材か確認してPDF保存する',
+        desc: '有料素材（王冠マーク）が入っていないか確認し、「共有 → ダウンロード」から「PDF（印刷）」を選んで保存したら完成です！'
+      }
+    ];
+
+    /* ============================================================
+       2. 状態管理（localStorage）
+    ============================================================ */
+    const STORAGE_KEY_SKILLS = 'senior_pc_course_completed_skills_v1';
+    const STORAGE_KEY_WORKSHOP = 'senior_pc_course_workshop_v1';
+    const STORAGE_KEY_FONT = 'senior_pc_course_font_size_v1';
+
+    let completedSkills = JSON.parse(localStorage.getItem(STORAGE_KEY_SKILLS) || '[]');
+    let completedWorkshop = JSON.parse(localStorage.getItem(STORAGE_KEY_WORKSHOP) || '[]');
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_SKILLS, JSON.stringify(completedSkills));
+      localStorage.setItem(STORAGE_KEY_WORKSHOP, JSON.stringify(completedWorkshop));
+    }
+
+    /* ============================================================
+       3. 文字サイズ切替
+    ============================================================ */
+    function setFontSize(size) {
+      const html = document.documentElement;
+      html.classList.remove('text-size-normal', 'text-size-large', 'text-size-xlarge');
+      html.classList.add('text-size-' + size);
+      localStorage.setItem(STORAGE_KEY_FONT, size);
+
+      ['normal', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById('btn-font-' + s);
+        if (s === size) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-sm font-bold border-2 border-navy bg-navy text-white transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-sm font-bold border-2 border-slate-300 bg-white text-slate-800 hover:bg-slate-100 transition';
+        }
+      });
+    }
+
+    /* ============================================================
+       4. タブ切替 ＆ スキルへジャンプ
+    ============================================================ */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+      const targetPanel = document.getElementById('panel-' + tabId);
+      const targetTab = document.getElementById('tab-' + tabId);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+      if (targetTab) targetTab.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToSkill(chapterId, skillId) {
+      switchTab(chapterId);
+      setTimeout(() => {
+        const el = document.getElementById('skill-card-' + skillId);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 140;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 100);
+    }
+
+    /* ============================================================
+       5. スキルカード ＆ 全体マップ表の描画
+    ============================================================ */
+    function renderAll() {
+      renderMapTable();
+      renderChapterSkills('ch1', 'skills-ch1');
+      renderChapterSkills('ch2', 'skills-ch2');
+      renderChapterSkills('ch3', 'skills-ch3');
+      renderWorkshop();
+      updateProgressUI();
+    }
+
+    function renderMapTable() {
+      const tbody = document.getElementById('map-table-body');
+      tbody.innerHTML = SKILLS_DATA.map(skill => {
+        const isDone = completedSkills.includes(skill.id);
+        return `
+          <tr onclick="jumpToSkill('${skill.chapter}', ${skill.id})"
+              class="hover:bg-navy-light cursor-pointer transition">
+            <td class="p-3 text-center font-black text-navy">${skill.id}</td>
+            <td class="p-3 font-bold text-slate-800">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600 mr-2">${skill.category}</span><br class="sm:hidden">
+              <span class="underline decoration-navy/40 underline-offset-4">${skill.title}</span>
+            </td>
+            <td class="p-3 text-sm text-slate-600 hidden sm:table-cell">${skill.scene}</td>
+            <td class="p-3 text-center">
+              ${isDone
+                ? '<span class="inline-block px-2.5 py-1 rounded-full bg-forest-light text-forest font-bold text-xs border border-forest/30">✅ 完了</span>'
+                : '<span class="inline-block px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">未完了</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderChapterSkills(chapterId, containerId) {
+      const container = document.getElementById(containerId);
+      const list = SKILLS_DATA.filter(s => s.chapter === chapterId);
+
+      container.innerHTML = list.map(skill => {
+        const isDone = completedSkills.includes(skill.id);
+        return `
+          <article id="skill-card-${skill.id}" class="bg-white rounded-2xl p-6 md:p-7 border-2 ${isDone ? 'border-forest' : 'border-slate-200'} shadow-sm transition">
+            <!-- カードヘッダー -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b-2 border-slate-100">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-navy text-white font-black text-lg flex items-center justify-center shrink-0">
+                  ${skill.id}
+                </span>
+                <h3 class="text-xl md:text-2xl font-black text-navy">${skill.title}</h3>
+              </div>
+              ${isDone ? '<span class="px-3 py-1 rounded-full bg-forest-light text-forest font-bold text-sm border border-forest/30">✅ 習得済み</span>' : ''}
+            </div>
+
+            <!-- 4ブロック（仕組み・手順・つまずき・応用） -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- 💡 仕組み -->
+              <div class="bg-navy-light/70 rounded-xl p-4 border border-navy/15">
+                <div class="font-black text-navy mb-1.5 flex items-center gap-1.5">
+                  <span>💡</span> 仕組み（なぜ必要か・たとえ話）
+                </div>
+                <p class="text-sm md:text-base text-slate-800">${skill.mechanism}</p>
+              </div>
+
+              <!-- 📝 基本手順 -->
+              <div class="bg-cream rounded-xl p-4 border border-slate-200">
+                <div class="font-black text-slate-800 mb-1.5 flex items-center gap-1.5">
+                  <span>📝</span> 基本手順
+                </div>
+                <ol class="list-decimal list-inside space-y-1.5 text-sm md:text-base text-slate-800">
+                  ${skill.steps.map(st => `<li>${st}</li>`).join('')}
+                </ol>
+              </div>
+
+              <!-- ⚠️ つまずき対策 -->
+              <div class="bg-warmorange-light/80 rounded-xl p-4 border border-warmorange/20">
+                <div class="font-black text-warmorange mb-1.5 flex items-center gap-1.5">
+                  <span>⚠️</span> つまずき対策（よくある失敗）
+                </div>
+                <p class="text-sm md:text-base text-slate-800">${skill.pitfall}</p>
+              </div>
+
+              <!-- 🚀 応用 -->
+              <div class="bg-forest-light/80 rounded-xl p-4 border border-forest/20">
+                <div class="font-black text-forest mb-1.5 flex items-center gap-1.5">
+                  <span>🚀</span> 他のツールへの応用
+                </div>
+                <p class="text-sm md:text-base text-slate-800">${skill.application}</p>
+              </div>
+            </div>
+
+            <!-- 習得ボタン -->
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+              <button type="button" onclick="toggleSkillComplete(${skill.id})"
+                class="px-6 py-3 rounded-xl font-black text-base transition flex items-center gap-2 shadow-sm ${
+                  isDone
+                    ? 'bg-forest text-white hover:opacity-90'
+                    : 'bg-white border-2 border-forest text-forest hover:bg-forest-light'
+                }">
+                <span>${isDone ? '✅' : '☐'}</span>
+                <span>${isDone ? 'このスキルを理解した！（完了）' : 'このスキルを理解した！（チェック）'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleSkillComplete(skillId) {
+      if (completedSkills.includes(skillId)) {
+        completedSkills = completedSkills.filter(id => id !== skillId);
+        showToast(`スキル${skillId}のチェックを外しました`);
+      } else {
+        completedSkills.push(skillId);
+        showToast(`🎉 スキル${skillId}を習得済みにしました！`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function updateProgressUI() {
+      const count = completedSkills.length;
+      const percent = Math.round((count / 10) * 100);
+      document.getElementById('progress-text').textContent = `${count} / 10 完了`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+    }
+
+    /* ============================================================
+       6. 第1章 インタラクティブ体験
+    ============================================================ */
+    function switchMockTab(type) {
+      const aiTab = document.getElementById('mock-tab-ai');
+      const canvaTab = document.getElementById('mock-tab-canva');
+      const aiContent = document.getElementById('mock-content-ai');
+      const canvaContent = document.getElementById('mock-content-canva');
+
+      if (type === 'ai') {
+        aiTab.className = 'px-4 py-2 rounded-t-lg font-bold text-sm bg-white text-navy border-t-2 border-x-2 border-slate-300 -mb-px';
+        canvaTab.className = 'px-4 py-2 rounded-t-lg font-bold text-sm bg-slate-300 text-slate-600 hover:bg-slate-100';
+        aiContent.classList.remove('hidden');
+        canvaContent.classList.add('hidden');
+      } else {
+        canvaTab.className = 'px-4 py-2 rounded-t-lg font-bold text-sm bg-white text-warmorange border-t-2 border-x-2 border-slate-300 -mb-px';
+        aiTab.className = 'px-4 py-2 rounded-t-lg font-bold text-sm bg-slate-300 text-slate-600 hover:bg-slate-100';
+        canvaContent.classList.remove('hidden');
+        aiContent.classList.add('hidden');
+      }
+    }
+
+    let currentZoom = 100;
+    function changeZoom(delta) {
+      currentZoom = Math.min(180, Math.max(60, currentZoom + delta));
+      document.getElementById('zoom-preview').style.fontSize = currentZoom + '%';
+      document.getElementById('zoom-label').textContent = `現在：${currentZoom}%`;
+    }
+    function resetZoom() {
+      currentZoom = 100;
+      document.getElementById('zoom-preview').style.fontSize = '100%';
+      document.getElementById('zoom-label').textContent = '現在：100%';
+    }
+
+    /* ============================================================
+       7. 第2章 インタラクティブ道場
+    ============================================================ */
+    // ① コピペ＆元に戻す
+    let practiceHistory = [];
+    const practiceArea = document.getElementById('practice-textarea');
+
+    practiceArea.addEventListener('input', () => {
+      practiceHistory.push(practiceArea.value);
+    });
+
+    function copySampleText() {
+      const text = document.getElementById('sample-copy-text').textContent.trim();
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 コピーしました！下の欄で Ctrl+V を押してみてください');
+      } catch (e) {
+        showToast('文字を選択して Ctrl+C でコピーしてください');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function clearPracticeText() {
+      if (practiceArea.value !== '') {
+        practiceHistory.push(practiceArea.value);
+      }
+      practiceArea.value = '';
+      showToast('消えました！「元に戻す」または Ctrl+Z を押してみましょう');
+    }
+
+    function undoPracticeText() {
+      if (practiceHistory.length > 0) {
+        const prev = practiceHistory.pop();
+        practiceArea.value = prev;
+        showToast('↩️ 元の文章に戻りました！');
+      } else {
+        practiceArea.value = '今度の日曜日、公園のカフェでお茶をしませんか？お返事お待ちしています。';
+        showToast('↩️ 見本の文章を復元しました！');
+      }
+    }
+
+    // ② Enter vs Shift+Enter 体験チャット
+    const mockChatInput = document.getElementById('mock-chat-input');
+    mockChatInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (e.shiftKey) {
+          // Shift+Enterは改行を許可
+          document.getElementById('chat-hint').textContent = '✨ 素晴らしい！Shift+Enterで送信せずに改行できました！';
+        } else {
+          // Enterのみは送信
+          e.preventDefault();
+          sendMockChat();
+        }
+      }
+    });
+
+    function sendMockChat() {
+      const val = mockChatInput.value.trim();
+      if (!val) return;
+      const log = document.getElementById('mock-chat-log');
+
+      // ユーザーメッセージ
+      const userDiv = document.createElement('div');
+      userDiv.className = 'flex justify-end';
+      const escaped = val.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+      userDiv.innerHTML = `<div class="bg-warmorange-light border border-warmorange/30 text-slate-800 px-3 py-2 rounded-xl text-sm max-w-[85%]">${escaped}</div>`;
+      log.appendChild(userDiv);
+
+      // AI返信
+      const aiDiv = document.createElement('div');
+      aiDiv.className = 'flex items-start gap-2';
+      const hasNewline = val.includes('\n');
+      aiDiv.innerHTML = `
+        <span class="text-xl">🤖</span>
+        <div class="bg-navy-light text-slate-800 px-3 py-2 rounded-xl text-sm">
+          ${hasNewline ? '🎉 改行入りの読みやすいメッセージが届きました！完璧です！' : 'メッセージを受け取りました！（次は Shift+Enter で途中改行も試してみてくださいね）'}
+        </div>
+      `;
+      log.appendChild(aiDiv);
+
+      mockChatInput.value = '';
+      log.scrollTop = log.scrollHeight;
+    }
+
+    // ③ ドラッグ＆ドロップ配置練習
+    const dropZone = document.getElementById('drop-zone');
+    const droppedContainer = document.getElementById('dropped-items');
+    let draggedElement = null;
+
+    document.querySelectorAll('.draggable-item').forEach(item => {
+      item.addEventListener('dragstart', (e) => {
+        draggedElement = item;
+        e.dataTransfer.effectAllowed = 'move';
+      });
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.classList.add('drag-over');
+    });
+    dropZone.addEventListener('dragleave', () => {
+      dropZone.classList.remove('drag-over');
+    });
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('drag-over');
+      if (draggedElement) {
+        moveItemToDropZone(draggedElement);
+        draggedElement = null;
+      }
+    });
+
+    function clickMoveItem(el) {
+      if (el.parentElement.id === 'drag-source') {
+        moveItemToDropZone(el);
+      }
+    }
+
+    function moveItemToDropZone(el) {
+      if (droppedContainer.textContent.includes('ここにドラッグ')) {
+        droppedContainer.innerHTML = '';
+      }
+      droppedContainer.appendChild(el);
+      const count = droppedContainer.querySelectorAll('.draggable-item').length;
+      if (count === 3) {
+        document.getElementById('drag-status').textContent = '🎉 3つすべてのイラストをチラシ枠へ配置できました！';
+      } else {
+        document.getElementById('drag-status').textContent = `✅ 配置できました！（現在 ${count}/3 個）`;
+      }
+    }
+
+    function resetDragDemo() {
+      const source = document.getElementById('drag-source');
+      droppedContainer.querySelectorAll('.draggable-item').forEach(item => {
+        source.appendChild(item);
+      });
+      droppedContainer.innerHTML = 'ここにドラッグ＆ドロップ！';
+      document.getElementById('drag-status').textContent = '';
+    }
+
+    /* ============================================================
+       8. 第3章 クイズ描画 ＆ 判定
+    ============================================================ */
+    function renderQuizzes() {
+      renderQuizGroup(QUIZ_FORMAT, 'quiz-format-container', 'fmt');
+      renderQuizGroup(QUIZ_SAFETY, 'quiz-safety-container', 'saf');
+    }
+
+    function renderQuizGroup(quizArray, containerId, prefix) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = quizArray.map((item, qIdx) => `
+        <div class="bg-white p-4 rounded-xl border border-slate-300 space-y-3">
+          <p class="font-bold text-slate-800">${item.q}</p>
+          <div class="flex flex-col sm:flex-row flex-wrap gap-2">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button" onclick="checkQuiz('${prefix}', ${qIdx}, ${oIdx})"
+                class="px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-cream hover:bg-navy-light hover:border-navy font-bold text-sm text-left transition">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-res-${prefix}-${qIdx}" class="hidden p-3 rounded-xl text-sm font-bold"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuiz(prefix, qIdx, oIdx) {
+      const data = prefix === 'fmt' ? QUIZ_FORMAT[qIdx] : QUIZ_SAFETY[qIdx];
+      const resBox = document.getElementById(`quiz-res-${prefix}-${qIdx}`);
+      resBox.classList.remove('hidden', 'bg-forest-light', 'text-forest', 'bg-red-50', 'text-red-800');
+
+      if (oIdx === data.answer) {
+        resBox.classList.add('bg-forest-light', 'text-forest');
+        resBox.innerHTML = `⭕ 正解！ ${data.explanation}`;
+      } else {
+        resBox.classList.add('bg-red-50', 'text-red-800');
+        resBox.innerHTML = `❌ 惜しい！もう一度考えてみましょう。（ヒント：${data.explanation}）`;
+      }
+    }
+
+    /* ============================================================
+       9. 第4章 総仕上げ演習
+    ============================================================ */
+    function renderWorkshop() {
+      const container = document.getElementById('workshop-steps');
+      container.innerHTML = WORKSHOP_STEPS.map(ws => {
+        const isChecked = completedWorkshop.includes(ws.step);
+        return `
+          <div onclick="toggleWorkshopStep(${ws.step})"
+               class="cursor-pointer bg-white rounded-2xl p-5 border-2 ${isChecked ? 'border-forest bg-forest-light/40' : 'border-slate-200 hover:border-navy/40'} shadow-sm transition flex items-start gap-4">
+            <div class="w-9 h-9 rounded-xl border-2 ${isChecked ? 'bg-forest border-forest text-white' : 'bg-white border-slate-400 text-transparent'} flex items-center justify-center text-xl font-black shrink-0 mt-1">
+              ✓
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="font-black text-navy text-lg">ステップ ${ws.step}：${ws.title}</span>
+                ${ws.skills.map(s => `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-navy-light text-navy border border-navy/20">${s}</span>`).join('')}
+              </div>
+              <p class="text-sm md:text-base text-slate-700">${ws.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const celeb = document.getElementById('workshop-celebration');
+      if (completedWorkshop.length === WORKSHOP_STEPS.length) {
+        celeb.classList.remove('hidden');
+      } else {
+        celeb.classList.add('hidden');
+      }
+    }
+
+    function toggleWorkshopStep(stepNum) {
+      if (completedWorkshop.includes(stepNum)) {
+        completedWorkshop = completedWorkshop.filter(s => s !== stepNum);
+      } else {
+        completedWorkshop.push(stepNum);
+      }
+      saveState();
+      renderWorkshop();
+    }
+
+    /* ============================================================
+       10. モーダル・トースト・初期化
+    ============================================================ */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+      document.getElementById('reset-modal').classList.add('flex');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+      document.getElementById('reset-modal').classList.remove('flex');
+    }
+    function confirmResetProgress() {
+      completedSkills = [];
+      completedWorkshop = [];
+      saveState();
+      renderAll();
+      closeResetModal();
+      showToast('進捗をリセットしました');
+    }
+
+    // 初期ロード時の実行
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedFont = localStorage.getItem(STORAGE_KEY_FONT) || 'normal';
+      setFontSize(savedFont);
+      renderAll();
+      renderQuizzes();
+    });
+  </script>
+</body>
+</html>
